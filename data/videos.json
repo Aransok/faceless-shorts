@@ -2973,5 +2973,14 @@
     "approach": null,
     "renderer": "mix",
     "scheduled_publish_at": "2026-11-26T02:15:53.357053+00:00"
+  },
+  {
+    "video_id": "93fe1518-5f5c-44a2-bdba-540b3fdfa7ef",
+    "youtube_video_id": "5rP-4P_0Ajk",
+    "uploaded_at": "2026-11-28T22:24:40.745253+00:00",
+    "template": "mix_facts",
+    "approach": null,
+    "renderer": "mix",
+    "scheduled_publish_at": "2026-11-28T23:36:40.209274+00:00"
   }
 ]

@@ -1767,5 +1767,15 @@
       0.0
     ],
     "thumbnail_path": "/home/runner/work/faceless-shorts/faceless-shorts/assets/output/efbe280a-4561-46ff-a94e-4b9b1772ede5_thumbnail.jpg"
+  },
+  {
+    "video_id": "93fe1518-5f5c-44a2-bdba-540b3fdfa7ef",
+    "method": "frame",
+    "chosen_timestamp": 0.0,
+    "candidate_timestamps": [
+      0.0,
+      0.0
+    ],
+    "thumbnail_path": "/home/runner/work/faceless-shorts/faceless-shorts/assets/output/93fe1518-5f5c-44a2-bdba-540b3fdfa7ef_thumbnail.jpg"
   }
 ]
