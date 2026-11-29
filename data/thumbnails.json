@@ -1777,5 +1777,25 @@
       0.0
     ],
     "thumbnail_path": "/home/runner/work/faceless-shorts/faceless-shorts/assets/output/93fe1518-5f5c-44a2-bdba-540b3fdfa7ef_thumbnail.jpg"
+  },
+  {
+    "video_id": "65b6b85b-10f0-494f-9064-0b5020c05fc9",
+    "method": "frame",
+    "chosen_timestamp": 0.0,
+    "candidate_timestamps": [
+      0.0,
+      0.0
+    ],
+    "thumbnail_path": "/home/runner/work/faceless-shorts/faceless-shorts/assets/output/65b6b85b-10f0-494f-9064-0b5020c05fc9_thumbnail.jpg"
+  },
+  {
+    "video_id": "d0dd7ad4-56fa-4dc0-a6f9-08ba63788db9",
+    "method": "frame",
+    "chosen_timestamp": 0.0,
+    "candidate_timestamps": [
+      0.0,
+      0.0
+    ],
+    "thumbnail_path": "/home/runner/work/faceless-shorts/faceless-shorts/assets/output/d0dd7ad4-56fa-4dc0-a6f9-08ba63788db9_thumbnail.jpg"
   }
 ]
