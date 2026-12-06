@@ -3045,5 +3045,32 @@
     "approach": null,
     "renderer": "mix",
     "scheduled_publish_at": "2026-12-05T23:45:34.232570+00:00"
+  },
+  {
+    "video_id": "5f0f6f7d-1c77-494b-b6ac-9d560b9af361",
+    "youtube_video_id": "KQCDRM3G4jw",
+    "uploaded_at": "2026-12-06T22:33:16.522132+00:00",
+    "template": "mix_facts",
+    "approach": null,
+    "renderer": "mix",
+    "scheduled_publish_at": "2026-12-06T23:42:54.335178+00:00"
+  },
+  {
+    "video_id": "c71bb090-bc9d-4c8e-a7ed-d641de509e3b",
+    "youtube_video_id": "O_ISxR-QeSo",
+    "uploaded_at": "2026-12-06T22:36:52.096711+00:00",
+    "template": "mix_food",
+    "approach": null,
+    "renderer": "mix",
+    "scheduled_publish_at": "2026-12-07T01:05:12.531251+00:00"
+  },
+  {
+    "video_id": "c539eda0-09bc-4c21-8159-64153b66618a",
+    "youtube_video_id": "6dOEVluNotg",
+    "uploaded_at": "2026-12-06T22:41:07.233117+00:00",
+    "template": "mix_facts",
+    "approach": null,
+    "renderer": "mix",
+    "scheduled_publish_at": "2026-12-07T02:25:26.401298+00:00"
   }
 ]
