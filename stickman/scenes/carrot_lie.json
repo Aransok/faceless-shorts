@@ -1,0 +1,17 @@
+{
+ "name": "carrot_lie",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "syrup",
+ "lines": [
+  "Carrots don't give you night vision. That was a wartime lie.",
+  "Nineteen forty. British pilots start shooting down bombers in total darkness.",
+  "Their real secret was radar, hidden inside the plane. And nobody was allowed to know.",
+  "So the government told the newspapers, our pilots just eat a lot of carrots.",
+  "They even made a mascot. Doctor Carrot. With a top hat.",
+  "Did the enemy believe it? Nobody knows. But your grandma did.",
+  "Britain ended up with a hundred thousand tonnes of extra carrots. So remember,"
+ ]
+}

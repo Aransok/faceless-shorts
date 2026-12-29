@@ -1,0 +1,17 @@
+{
+ "name": "soldier_bear",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "emu",
+ "lines": [
+  "The Polish army had a soldier who was a bear. An actual bear.",
+  "His name was Wojtek. Soldiers adopted him as a cub, and he grew. A lot.",
+  "When they sailed to Italy, the ship said, no pets. So they made him a private.",
+  "He wrestled with his friends. He saluted. And his favorite drink was beer.",
+  "Soldiers said he even carried boxes of shells in battle. He was promoted to corporal.",
+  "His unit put him on their badge. A bear, carrying a shell.",
+  "After the war, he retired to a zoo in Scotland. And yes,"
+ ]
+}

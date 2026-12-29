@@ -65,7 +65,20 @@ class T:
     def word(s,sub,n=0):
         h=[w for w in s.words if sub.lower() in w['w'].lower()]; return h[n]['s']
     def talking(s,t): return any(a<=t<=b for a,b in s.lines)
+    def badge(s,c,t,y=575):
+        """Like + Subscribe, on screen only: a hand taps both buttons. No words spoken, so the loop stays intact."""
+        t0=s.dur*.56; u=t-t0
+        if not 0<=u<=2.9: return
+        k=back(u/.25) if u<2.6 else 1-(u-2.6)/.3; ink='#1b1420'
+        c.save(); c.translate(W/2,y); c.scale(k,k); lk,sb=u>.75,u>1.45
+        def pill(x,w,co,q): r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x-w/2,-52,w,104),52,52); c.save(); c.translate(x,0); c.scale(q,q); c.translate(-x,0); c.drawRRect(r,fill(co)); c.drawRRect(r,line(ink,10))
+        q=1-.12*math.sin(prog(u,.65,.95)*math.pi); pill(-265,130,'#3b82f6' if lk else '#ffffff',q); co='#ffffff' if lk else ink
+        th=path([(-292,-6),(-272,-6),(-256,-36),(-246,-34),(-248,-8),(-228,-8),(-232,26),(-268,28),(-292,22)],True); c.drawPath(th,fill(co)); c.drawPath(th,line(co,7)); c.restore()
+        q=1-.10*math.sin(prog(u,1.35,1.65)*math.pi); pill(75,500,'#8a8f9c' if sb else '#ff1f1f',q); text(c,'SUBSCRIBED' if sb else 'SUBSCRIBE',75,24,'big',70,'#ffffff'); c.restore()
+        hx=lerp(lerp(330,-255,smooth(prog(u,.2,.7))),110,smooth(prog(u,.95,1.4)))+260*smooth(prog(u,1.8,2.3)); hy=lerp(190,30,smooth(prog(u,.2,.7)))+170*smooth(prog(u,1.8,2.3)); c.translate(hx,hy); c.rotate(-14)
+        hand=path([(-12,0),(12,0),(14,58),(58,68),(62,128),(-34,132),(-54,84),(-14,70)],True,False); c.drawPath(hand,fill('#fff6e6')); c.drawPath(hand,line(ink,10)); c.restore()
     def caption(s,c,t,y=1470,size=104,hi='#FFE14D',base='#ffffff',maxw=900):
+        s.badge(c,t)
         for i,k in enumerate(s.cards):
             end=min(k[-1]['e']+.25, s.cards[i+1][0]['s'] if i+1<len(s.cards) else s.dur)
             if k[0]['s']-.03<=t<end:

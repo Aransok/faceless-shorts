@@ -1,0 +1,17 @@
+{
+ "name": "space_pizza",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "tomato",
+ "lines": [
+  "Somebody once paid a million dollars, to deliver one pizza.",
+  "The address? The International Space Station. Four hundred kilometers, straight up.",
+  "In two thousand and one, Pizza Hut put a small pizza on a Russian rocket.",
+  "First, they tested the toppings for sixty days. Pepperoni got moldy. Salami survived.",
+  "They added extra seasoning, because food tastes weaker in space.",
+  "The cosmonaut heated it up, took a bite, and gave a thumbs up.",
+  "No doorbell. No tip. But yes,"
+ ]
+}

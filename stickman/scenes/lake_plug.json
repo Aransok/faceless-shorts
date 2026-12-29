@@ -1,0 +1,17 @@
+{
+ "name": "lake_plug",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "syrup",
+ "lines": [
+  "This whole lake went down a hole, in one day.",
+  "Louisiana, nineteen eighty. A crew drills for oil, in a lake three meters deep.",
+  "One problem. Under the lake, there's a giant salt mine. With people in it.",
+  "The drill hits the mine. And somebody just pulled the plug.",
+  "The whirlpool ate the drilling rig, eleven barges, and a lot of trees.",
+  "A canal ran backwards, and made a waterfall, fifty meters high.",
+  "Every single person got out alive. Later, nine barges popped back up. And that's how,"
+ ]
+}

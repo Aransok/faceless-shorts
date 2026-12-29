@@ -76,7 +76,7 @@
   },
   {
     "key": "stickman-cheese-bank",
-    "file": "cheese.mp4",
+    "file": "cheese_bank.mp4",
     "title": "This Bank Vault Holds 500,000 Wheels of Cheese",
     "description": "Since 1953 the Italian bank Credito Emiliano has accepted Parmesan as security for loans. It looks after the wheels while they age and sells them if the loan is not paid.\n\nSources: Harvard Business School, Library of Congress blog, CTV News\n\n#Shorts #food #money",
     "tags": [
@@ -97,6 +97,800 @@
       "hook": "absurd claim",
       "setting": "bank",
       "ending": "loop"
-    }
+    },
+    "publish_at": "2026-12-29T21:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        2.881,
+        "This bank vault is not full of gold. It's full of cheese."
+      ],
+      [
+        3.042,
+        6.539,
+        "Five hundred thousand wheels of real Parmesan, stacked to the ceiling."
+      ],
+      [
+        6.699,
+        10.271,
+        "In Italy, if a cheese maker needs cash, he can hand this bank his cheese."
+      ],
+      [
+        10.431,
+        13.846,
+        "The bank gives him a loan, and babysits the cheese while it gets old."
+      ],
+      [
+        14.006,
+        17.865,
+        "Here's the genius part. Old Parmesan is worth more than young Parmesan."
+      ],
+      [
+        18.025,
+        22.565,
+        "So if he can't pay, the bank just sells the cheese. They've done this since nineteen fifty-three."
+      ],
+      [
+        22.725,
+        25.86,
+        "Your savings get dusty. Theirs get delicious. And that's why,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-carrot-lie",
+    "title": "Carrots Don't Help You See in the Dark. That Was a War Lie.",
+    "description": "In 1940 British night fighters suddenly got very good at finding bombers. The real reason was secret radar inside the planes, so newspapers were told the pilots ate a lot of carrots.\n\nSources: Smithsonian Magazine, Atlas Obscura\n\n#Shorts #history #animation",
+    "tags": [
+      "carrots night vision",
+      "ww2 facts",
+      "radar",
+      "food myths",
+      "food history",
+      "doctor carrot",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "carrot_lie.mp4",
+    "publish_at": "2026-12-30T13:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        2.988,
+        "Carrots don't give you night vision. That was a wartime lie."
+      ],
+      [
+        3.148,
+        7.331,
+        "Nineteen forty. British pilots start shooting down bombers in total darkness."
+      ],
+      [
+        7.491,
+        12.095,
+        "Their real secret was radar, hidden inside the plane. And nobody was allowed to know."
+      ],
+      [
+        12.255,
+        16.06,
+        "So the government told the newspapers, our pilots just eat a lot of carrots."
+      ],
+      [
+        16.22,
+        18.781,
+        "They even made a mascot. Doctor Carrot. With a top hat."
+      ],
+      [
+        18.941,
+        22.026,
+        "Did the enemy believe it? Nobody knows. But your grandma did."
+      ],
+      [
+        22.186,
+        26.29,
+        "Britain ended up with a hundred thousand tonnes of extra carrots. So remember,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-coffee-police",
+    "title": "This King Hired 400 Men to Sniff Out Illegal Coffee",
+    "description": "In 1781 Frederick the Great made coffee roasting a royal monopoly in Prussia and paid around 400 former soldiers to smell out anyone roasting at home.\n\nSources: German History in Documents, Mental Floss, Popular Science\n\n#Shorts #history #animation",
+    "tags": [
+      "coffee history",
+      "frederick the great",
+      "coffee sniffers",
+      "prussia",
+      "food history",
+      "coffee facts",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "coffee_police.mp4",
+    "publish_at": "2026-12-30T17:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        2.868,
+        "A king once hired four hundred men to sniff out coffee."
+      ],
+      [
+        3.028,
+        6.612,
+        "Prussia, seventeen eighty-one. Everybody loves coffee. The king hates it."
+      ],
+      [
+        6.772,
+        10.54,
+        "He says coffee money leaves the country. His advice? Drink beer instead."
+      ],
+      [
+        10.7,
+        14.762,
+        "Now only royal roasters may roast beans. Do it at home, and you're a criminal."
+      ],
+      [
+        14.922,
+        18.444,
+        "So he pays old soldiers to walk the streets, and follow their noses."
+      ],
+      [
+        18.604,
+        22.115,
+        "Smell coffee? Knock knock. Big fine. And the sniffer gets a quarter of it."
+      ],
+      [
+        22.275,
+        25.256,
+        "It lasted six years. People still drank coffee. But yes,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-lake-plug",
+    "title": "They Drilled a Hole and the Whole Lake Went Down It",
+    "description": "On 20 November 1980 an oil rig on Lake Peigneur in Louisiana drilled into a salt mine. The lake drained into it, swallowed the rig and 11 barges, and every person got out alive.\n\nSources: Wikipedia (Lake Peigneur)\n\n#Shorts #history #animation",
+    "tags": [
+      "lake peigneur",
+      "sinkhole",
+      "louisiana",
+      "disaster",
+      "weird history",
+      "whirlpool",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "disaster",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "lake_plug.mp4",
+    "publish_at": "2026-12-30T21:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        1.96,
+        "This whole lake went down a hole, in one day."
+      ],
+      [
+        2.12,
+        6.391,
+        "Louisiana, nineteen eighty. A crew drills for oil, in a lake three meters deep."
+      ],
+      [
+        6.551,
+        10.112,
+        "One problem. Under the lake, there's a giant salt mine. With people in it."
+      ],
+      [
+        10.272,
+        12.994,
+        "The drill hits the mine. And somebody just pulled the plug."
+      ],
+      [
+        13.154,
+        16.661,
+        "The whirlpool ate the drilling rig, eleven barges, and a lot of trees."
+      ],
+      [
+        16.821,
+        19.994,
+        "A canal ran backwards, and made a waterfall, fifty meters high."
+      ],
+      [
+        20.154,
+        24.956,
+        "Every single person got out alive. Later, nine barges popped back up. And that's how,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-popcorn-ban",
+    "title": "Movie Theaters Used to Ban Popcorn",
+    "description": "Early cinemas wanted to feel like fancy theaters and kept popcorn out. Then the Great Depression came, and the cheap snack helped many of them survive.\n\nSources: Smithsonian Magazine, Fast Company\n\n#Shorts #history #animation",
+    "tags": [
+      "popcorn",
+      "movie theaters",
+      "cinema history",
+      "food history",
+      "great depression",
+      "food facts",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "popcorn_ban.mp4",
+    "publish_at": "2026-12-31T13:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        2.851,
+        "Movie theaters used to ban popcorn. Yes. Popcorn."
+      ],
+      [
+        3.011,
+        7.1,
+        "Early cinemas wanted to be fancy. Thick carpets. Nice clothes. No crunching."
+      ],
+      [
+        7.26,
+        11.535,
+        "But outside, street vendors sold it for five cents. So people smuggled it in."
+      ],
+      [
+        11.695,
+        14.982,
+        "Some cinemas put up signs. Please leave your popcorn, with your coat."
+      ],
+      [
+        15.142,
+        18.858,
+        "Then came the Great Depression. Nobody had money. But popcorn was cheap."
+      ],
+      [
+        19.018,
+        22.55,
+        "Theaters that sold popcorn survived. Many that refused, went broke."
+      ],
+      [
+        22.71,
+        25.18,
+        "So the snack they kicked out, saved them. And to think,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-space-pizza",
+    "title": "The $1,000,000 Pizza Delivery",
+    "description": "In 2001 a pizza travelled on a Russian rocket to the International Space Station. Pepperoni failed the 60 day test, so it went up with salami.\n\nSources: ABC News, Spaceflight Now, Space.com\n\n#Shorts #history #animation",
+    "tags": [
+      "pizza in space",
+      "space station",
+      "pizza facts",
+      "space facts",
+      "food history",
+      "iss",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "space_pizza.mp4",
+    "publish_at": "2026-12-31T17:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        3.225,
+        "Somebody once paid a million dollars, to deliver one pizza."
+      ],
+      [
+        3.385,
+        7.408,
+        "The address? The International Space Station. Four hundred kilometers, straight up."
+      ],
+      [
+        7.568,
+        11.579,
+        "In two thousand and one, Pizza Hut put a small pizza on a Russian rocket."
+      ],
+      [
+        11.739,
+        16.708,
+        "First, they tested the toppings for sixty days. Pepperoni got moldy. Salami survived."
+      ],
+      [
+        16.868,
+        20.22,
+        "They added extra seasoning, because food tastes weaker in space."
+      ],
+      [
+        20.38,
+        23.323,
+        "The cosmonaut heated it up, took a bite, and gave a thumbs up."
+      ],
+      [
+        23.483,
+        25.152,
+        "No doorbell. No tip. But yes,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-whale-boom",
+    "title": "Oregon Blew Up a Whale With Half a Ton of Dynamite",
+    "description": "In November 1970 an 8 ton dead whale washed up near Florence, Oregon. The highway division used half a ton of dynamite. One piece crushed a car about a quarter mile away. Nobody was hurt.\n\nSources: Oregon Public Broadcasting, Oregon Encyclopedia, KATU\n\n#Shorts #history #animation",
+    "tags": [
+      "exploding whale",
+      "oregon",
+      "1970",
+      "funny history",
+      "weird history",
+      "whale",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "animal history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "whale_boom.mp4",
+    "publish_at": "2026-12-31T21:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        3.127,
+        "In nineteen seventy, Oregon blew up a whale. On purpose."
+      ],
+      [
+        3.287,
+        7.057,
+        "Eight tons of dead whale on the beach. And the smell got worse every day."
+      ],
+      [
+        7.217,
+        11.531,
+        "Nobody wanted to cut it up. So the highway department brought half a ton of dynamite."
+      ],
+      [
+        11.691,
+        15.03,
+        "The plan was simple. Tiny pieces. And the seagulls eat the rest."
+      ],
+      [
+        15.19,
+        16.093,
+        "Three. Two. One."
+      ],
+      [
+        16.253,
+        19.654,
+        "It rained whale. One piece flew a quarter mile, and flattened a car."
+      ],
+      [
+        19.814,
+        23.068,
+        "Nobody got hurt. And most of the whale was still there. So remember,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-soldier-bear",
+    "title": "The Polish Army Had a Bear. He Got Promoted.",
+    "description": "Wojtek the bear was enlisted as a private so he could board a ship to Italy in World War Two. Soldiers said he carried ammunition boxes. He retired to Edinburgh Zoo.\n\nSources: Wikipedia (Wojtek the bear)\n\n#Shorts #history #animation",
+    "tags": [
+      "wojtek",
+      "soldier bear",
+      "polish army",
+      "ww2 facts",
+      "bear",
+      "animal history",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "animal history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "soldier_bear.mp4",
+    "publish_at": "2027-01-01T13:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        3.245,
+        "The Polish army had a soldier who was a bear. An actual bear."
+      ],
+      [
+        3.405,
+        7.566,
+        "His name was Wojtek. Soldiers adopted him as a cub, and he grew. A lot."
+      ],
+      [
+        7.726,
+        11.269,
+        "When they sailed to Italy, the ship said, no pets. So they made him a private."
+      ],
+      [
+        11.429,
+        15.152,
+        "He wrestled with his friends. He saluted. And his favorite drink was beer."
+      ],
+      [
+        15.312,
+        19.91,
+        "Soldiers said he even carried boxes of shells in battle. He was promoted to corporal."
+      ],
+      [
+        20.07,
+        22.649,
+        "His unit put him on their badge. A bear, carrying a shell."
+      ],
+      [
+        22.809,
+        25.806,
+        "After the war, he retired to a zoo in Scotland. And yes,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-pineapple-rent",
+    "title": "People Used to Rent Pineapples for Parties",
+    "description": "In 18th century England a pineapple was worth about £5,000 in today's money. People displayed them, passed them around and even rented them for the night.\n\nSources: Phys.org, Mental Floss, Historic UK\n\n#Shorts #history #animation",
+    "tags": [
+      "pineapple",
+      "pineapple history",
+      "rich people",
+      "food history",
+      "18th century",
+      "england",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "pineapple_rent.mp4",
+    "publish_at": "2027-01-01T17:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        2.911,
+        "People used to rent pineapples. Not to eat. To show off."
+      ],
+      [
+        3.071,
+        8.178,
+        "In eighteenth century England, one pineapple cost about five thousand pounds in today's money."
+      ],
+      [
+        8.338,
+        12.524,
+        "It's a tropical fruit. In England. You needed a heated glass house, just to grow it."
+      ],
+      [
+        12.684,
+        15.937,
+        "So rich people didn't eat it. They put it on the table, and stared at it."
+      ],
+      [
+        16.097,
+        19.489,
+        "Not rich? Rent one for the night, carry it around the party, and give it back."
+      ],
+      [
+        19.649,
+        22.906,
+        "The same pineapple went from party to party, until it rotted."
+      ],
+      [
+        23.066,
+        25.511,
+        "And everybody was very impressed. Because back then,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-worst-marathon",
+    "title": "The 1904 Olympic Marathon Was a Disaster",
+    "description": "A runner who took a car. A runner who took a nap and still came fourth. A runner chased off course by a dog. The 1904 Olympic marathon in St. Louis had it all.\n\nSources: Wikipedia (1904 Olympic marathon)\n\n#Shorts #history #animation",
+    "tags": [
+      "1904 olympics",
+      "worst marathon",
+      "olympics facts",
+      "running",
+      "funny history",
+      "st louis",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "sport history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "worst_marathon.mp4",
+    "publish_at": "2027-01-01T21:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        3.628,
+        "The worst marathon in history had a car, a nap, and an angry dog."
+      ],
+      [
+        3.788,
+        8.04,
+        "St. Louis, nineteen oh four. Thirty-two runners start. Only fourteen finish."
+      ],
+      [
+        8.2,
+        11.646,
+        "Fred gets tired, so he takes a car. Then he jogs in, and wins."
+      ],
+      [
+        11.806,
+        14.178,
+        "For about a minute. He confessed, and they threw him out."
+      ],
+      [
+        14.338,
+        19.219,
+        "A runner from Cuba eats rotten apples, gets sick, and takes a nap. He still finishes fourth."
+      ],
+      [
+        19.379,
+        23.115,
+        "Another man is chased a mile off course, by a dog. He finishes ninth."
+      ],
+      [
+        23.275,
+        25.83,
+        "And the real winner was carried over the line. That's why,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-pigeon-bomb",
+    "title": "America Tried to Steer Bombs With Pigeons",
+    "description": "During World War Two psychologist B. F. Skinner trained pigeons to steer a bomb by pecking at a target on a screen. The project was real, funded, and never used in combat.\n\nSources: Wikipedia (Project Pigeon)\n\n#Shorts #history #animation",
+    "tags": [
+      "project pigeon",
+      "bf skinner",
+      "ww2 facts",
+      "pigeon",
+      "weird history",
+      "inventions",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "animal history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "pigeon_bomb.mp4",
+    "publish_at": "2027-01-02T13:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        3.317,
+        "In World War Two, America tried to steer bombs with pigeons."
+      ],
+      [
+        3.477,
+        9.059,
+        "The idea came from a psychologist, B F Skinner. The army thought it was silly. And paid him anyway."
+      ],
+      [
+        9.219,
+        13.59,
+        "He trained pigeons to peck at a target on a screen. Peck left, and the bomb goes left."
+      ],
+      [
+        13.75,
+        16.825,
+        "Up to three pigeons per bomb. If they disagreed, they voted."
+      ],
+      [
+        16.985,
+        22.224,
+        "In nineteen forty-four, the project was cancelled. Skinner complained, nobody took us seriously."
+      ],
+      [
+        22.384,
+        25.395,
+        "Then the navy tried it again, until electronics got good enough."
+      ],
+      [
+        25.555,
+        27.972,
+        "No pigeon ever flew a mission. But for a moment,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-nutmeg-deal",
+    "title": "The Dutch Gave Up Manhattan and Kept a Nutmeg Island",
+    "description": "In the 1667 Treaty of Breda the English kept Manhattan and the Dutch kept Run, a tiny island full of nutmeg.\n\nSources: Wikipedia (Run island, Treaty of Breda)\n\n#Shorts #history #animation",
+    "tags": [
+      "nutmeg",
+      "manhattan",
+      "new york history",
+      "run island",
+      "food history",
+      "spice trade",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "nutmeg_deal.mp4",
+    "publish_at": "2027-01-02T17:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        3.669,
+        "The Dutch once gave up Manhattan, and kept a tiny island of nutmeg."
+      ],
+      [
+        3.829,
+        7.967,
+        "The island is called Run. It's three kilometers long, and one kilometer wide."
+      ],
+      [
+        8.127,
+        11.291,
+        "But nutmeg grew there. And in Europe, nutmeg was worth a fortune."
+      ],
+      [
+        11.451,
+        14.674,
+        "So England and Holland fought over it. For years. Over a spice."
+      ],
+      [
+        14.834,
+        20.183,
+        "Sixteen sixty-seven. They sign a deal. The Dutch keep the nutmeg. England keeps a muddy little town."
+      ],
+      [
+        20.343,
+        24.554,
+        "That town is now New York. And the nutmeg island? Good luck finding it on a map."
+      ],
+      [
+        24.714,
+        26.902,
+        "At the time, it looked like a fair deal. Because,"
+      ]
+    ]
+  },
+  {
+    "key": "stickman-first-microwave",
+    "title": "The First Microwave Weighed 340 Kilos and Cost $5,000",
+    "description": "The story goes that Percy Spencer noticed a candy bar melting in his pocket next to a radar set. The first commercial microwave oven arrived in 1947.\n\nSources: Wikipedia (Percy Spencer)\n\n#Shorts #history #animation",
+    "tags": [
+      "microwave",
+      "percy spencer",
+      "inventions",
+      "food history",
+      "first microwave",
+      "kitchen",
+      "stickman animation",
+      "animated history"
+    ],
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "ending": "loop",
+      "narrator": "explorer"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "file": "first_microwave.mp4",
+    "publish_at": "2027-01-02T21:00:00+00:00",
+    "lines": [
+      [
+        0.12,
+        4.846,
+        "The first microwave oven was as tall as a man, and weighed three hundred and forty kilos."
+      ],
+      [
+        5.006,
+        11.829,
+        "The story goes, an engineer named Percy Spencer stood next to a radar machine. And his candy bar melted, in his pocket."
+      ],
+      [
+        11.989,
+        15.092,
+        "Normal people change their pants. Percy went to get popcorn."
+      ],
+      [
+        15.252,
+        16.906,
+        "It popped. So next, he tried an egg."
+      ],
+      [
+        17.066,
+        19.027,
+        "The egg exploded, in a coworker's face."
+      ],
+      [
+        19.187,
+        22.796,
+        "Perfect, they said. Let's put it in kitchens. For five thousand dollars."
+      ],
+      [
+        22.956,
+        26.455,
+        "Today it burns your tongue, and leaves the middle frozen. But remember,"
+      ]
+    ]
   }
 ]

@@ -1,0 +1,17 @@
+{
+ "name": "whale_boom",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "emu",
+ "lines": [
+  "In nineteen seventy, Oregon blew up a whale. On purpose.",
+  "Eight tons of dead whale on the beach. And the smell got worse every day.",
+  "Nobody wanted to cut it up. So the highway department brought half a ton of dynamite.",
+  "The plan was simple. Tiny pieces. And the seagulls eat the rest.",
+  "Three. Two. One.",
+  "It rained whale. One piece flew a quarter mile, and flattened a car.",
+  "Nobody got hurt. And most of the whale was still there. So remember,"
+ ]
+}

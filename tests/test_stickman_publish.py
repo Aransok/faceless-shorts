@@ -5,7 +5,12 @@ from pathlib import Path
 
 from pipeline.state import get_video
 from stickman.make import check_meta
-from stickman.publish import QUEUE, body, candidates, read_fresh, register
+from datetime import datetime, timezone
+
+from stickman.learn import leave_md
+from stickman.publish import QUEUE, body, candidates, due, next_slot, read_fresh, register, status
+
+NOW = datetime(2026, 12, 30, 5, tzinfo=timezone.utc)
 
 META = {"slug": "new_story", "title": "A <b>title", "description": "d", "tags": ["a"], "traits": {"topic": "food"}}
 
@@ -37,8 +42,31 @@ class PublishTest(unittest.TestCase):
         register({"key": "k", "title": "t", "description": "d", "traits": {"topic": "food"}}, "yt", db)
         self.assertEqual(json.loads(get_video("k", db)["style_json"])["traits"]["topic"], "food")
 
+    def test_only_videos_due_soon_are_uploaded_soonest_first(self):
+        q = [{"key": k, "publish_at": t} for k, t in (("late", "2027-01-05T13:00:00+00:00"), ("b", "2026-12-30T17:00:00+00:00"), ("a", "2026-12-30T13:00:00+00:00"))]
+        self.assertEqual([e["key"] for e in due(q, NOW)], ["a", "b"])
+
+    def test_future_video_is_scheduled_and_a_missed_one_goes_public(self):
+        s = status({"publish_at": "2026-12-30T13:00:00+00:00"}, NOW)
+        self.assertEqual((s["privacyStatus"], s["publishAt"]), ("private", "2026-12-30T13:00:00Z"))
+        self.assertEqual(status({"publish_at": "2026-12-29T13:00:00+00:00"}, NOW)["privacyStatus"], "public")
+
+    def test_next_slot_skips_taken_ones(self):
+        self.assertEqual(next_slot({"2026-12-30T13:00:00+00:00"}, NOW), "2026-12-30T17:00:00+00:00")
+
+    def test_worst_line_comes_first(self):
+        md = leave_md({"k": {"lines": [[.5, "intro"], [.1, "fine"], [.3, "boring"]]}})
+        self.assertIn("boring", md[0])
+        self.assertNotIn("intro", " ".join(md))
+
+    def test_no_two_videos_share_a_slot(self):
+        at = [e["publish_at"] for e in json.loads(QUEUE.read_text()) if e.get("publish_at")]
+        self.assertEqual(len(at), len(set(at)))
+
     def test_queue_files_exist(self):
-        for e in json.loads(QUEUE.read_text()):
+        from pipeline.upload import VIDEOS_LOG_PATH
+        done = {r["video_id"] for r in json.loads(VIDEOS_LOG_PATH.read_text())}  # published files may be deleted
+        for e in (x for x in json.loads(QUEUE.read_text()) if x["key"] not in done):
             self.assertTrue((QUEUE.parent / e["file"]).exists(), e["file"])
             self.assertLessEqual(len(e["title"]), 100)
 

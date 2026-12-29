@@ -1,0 +1,17 @@
+{
+ "name": "pineapple_rent",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "cheese",
+ "lines": [
+  "People used to rent pineapples. Not to eat. To show off.",
+  "In eighteenth century England, one pineapple cost about five thousand pounds in today's money.",
+  "It's a tropical fruit. In England. You needed a heated glass house, just to grow it.",
+  "So rich people didn't eat it. They put it on the table, and stared at it.",
+  "Not rich? Rent one for the night, carry it around the party, and give it back.",
+  "The same pineapple went from party to party, until it rotted.",
+  "And everybody was very impressed. Because back then,"
+ ]
+}

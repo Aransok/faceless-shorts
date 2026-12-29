@@ -1,0 +1,17 @@
+{
+ "name": "nutmeg_deal",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "cheese",
+ "lines": [
+  "The Dutch once gave up Manhattan, and kept a tiny island of nutmeg.",
+  "The island is called Run. It's three kilometers long, and one kilometer wide.",
+  "But nutmeg grew there. And in Europe, nutmeg was worth a fortune.",
+  "So England and Holland fought over it. For years. Over a spice.",
+  "Sixteen sixty-seven. They sign a deal. The Dutch keep the nutmeg. England keeps a muddy little town.",
+  "That town is now New York. And the nutmeg island? Good luck finding it on a map.",
+  "At the time, it looked like a fair deal. Because,"
+ ]
+}

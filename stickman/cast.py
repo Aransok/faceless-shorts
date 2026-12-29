@@ -12,14 +12,20 @@ def hat(c,s=1,col1='#8a6a3c'):
     c.drawPath(path([(-112,0),(-60,-14),(0,-18),(60,-14),(112,-34),(120,-8),(70,16),(0,22),(-80,18)],True,True),fill(col1)); c.drawPath(path([(-112,0),(-60,-14),(0,-18),(60,-14),(112,-34),(120,-8),(70,16),(0,22),(-80,18)],True,True),line(INK,8))
     b=path([(-62,2),(-66,-70),(-30,-96),(0,-80),(32,-98),(66,-68),(60,2)],True,True); c.drawPath(b,fill(col1)); c.drawPath(b,line(INK,8))
     c.drawLine(-56,-14,56,-14,line('#3d2a16',15)); c.restore()
+HOST_SHIRT,HOST_HAT='#c8b273','#8a6a3c'; HOST_EXTRA={}   # kit.py adds crown, helmet and goggles versions
 def guy(c,x,y,s=1.,t=0,m=None,look=(0,0),lh=(-95,60),rh=(95,60),lf=(-38,0),rf=(38,0),hip=150,lean=0,mood=0,blink=True,hatc='#8a6a3c',hats=1,seed=0,shirt='#c8b273',tilt=0,sq=1,smile=.25,flip=1,gun=None,hatfn=None,mask=False):
     """x,y = ground between the feet. hands relative to shoulders. mood -1 angry .. +1 worried"""
+    talks=m is not None
+    if talks:  # the narrator always looks the same. Roles only add something on top of his own hat.
+        shirt,hatc,mask=HOST_SHIRT,HOST_HAT,False; hatfn=HOST_EXTRA.get(getattr(hatfn,'__name__',''),hat)
+    elif getattr(hatfn,'__name__','')=='tophat' and hatc==HOST_HAT: hatc='#2a2433'
     c.save(); c.translate(x,y); c.scale(s*flip,s); c.rotate(lean)
     b=lambda k:boil(t,seed+k,1.8); hy=-hip; sh=hy-120*sq
     limb(c,0,hy,lf[0]+b(1),lf[1],hip*1.04,-.6,15); limb(c,0,hy,rf[0]+b(2),rf[1],hip*1.04,-.6,15)
     for f in(lf,rf): c.drawPath(path([(f[0]-20,f[1]-20),(f[0]+18,f[1]-22),(f[0]+44,f[1]-6),(f[0]+42,f[1]+8),(f[0]-22,f[1]+8)],True,True),fill(INK))
     bd=path([(-34,sh+8),(34,sh+8),(40+b(3),hy+10),(-40+b(4),hy+10)],True,False)
     c.drawPath(bd,fill(shirt)); c.drawPath(bd,line(INK,9)); c.drawLine(-38,hy-10,38,hy-10,line('#4a3420',11)); c.drawLine(0,sh+18,0,hy-22,line(INK,5))
+    if talks: sc=path([(-40,sh+2),(40,sh+2),(26,sh+30),(0,sh+62),(-26,sh+30)],True); c.drawPath(sc,fill('#e2392f')); c.drawPath(sc,line(INK,8))
     limb(c,-30,sh+22,-30+lh[0],sh+22+lh[1],150,.8,14)
     if gun: gun(c,rh[0]+30,sh+22+rh[1])
     limb(c,30,sh+22,30+rh[0],sh+22+rh[1],150,-.8,14)

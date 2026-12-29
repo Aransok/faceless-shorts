@@ -88,7 +88,13 @@ def line_drops(curve: list[dict], lines: list[list[float]], duration: float) -> 
     return [round(1 - at(b) / at(a), 3) if at(a) > 0 else 0.0 for a, b in lines]
 
 
-def lessons_md(scored: list[dict], total: int) -> str:
+def leave_md(store: dict, keep: int = 12) -> list[str]:
+    """The lines that lost the most viewers, first line excluded (some loss there is just people swiping)."""
+    rows = sorted(((d, t, k) for k, v in store.items() for d, t in v["lines"][1:]), reverse=True)[:keep]
+    return [f'- lost {d:.0%} during: "{t}" ({k})' for d, t, k in rows if d > 0] or ["- no data yet, needs videos that are 3 days old"]
+
+
+def lessons_md(scored: list[dict], total: int, store: dict | None = None) -> str:
     def row(r: dict) -> str:
         return f"- {r['trait']}: **{r['value']}** -> about {r['effect']:.2f}x views (likely {r['low']:.2f}x to {r['high']:.2f}x, {r['n']} videos)"
     sure = [r for r in scored if r["sure"]]
@@ -98,6 +104,7 @@ def lessons_md(scored: list[dict], total: int) -> str:
         f"Written by `stickman/learn.py` from {total} real uploads. Do not edit by hand.", "",
         "## Rules (the data is clear enough)", *([row(r) for r in sure] or ["- none yet"]), "",
         "## Guesses (test these, do not rely on them)", *([row(r) for r in maybe] or ["- none yet"]), "",
+        "## Lines where viewers left", *leave_md(store or {}), "",
         "## How to use this",
         f"- {round((1 - EXPLORE) * 100)}% of videos follow the rules. {round(EXPLORE * 100)}% try one untested thing.",
         "- Change one trait at a time, and record it in `style_json.traits`.", ""])
@@ -120,5 +127,5 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path, default=Path("stickman/lessons.md"))
     a = ap.parse_args()
     data = load(a.db)
-    a.out.write_text(lessons_md(score_traits(data), len(data)), encoding="utf-8")
+    a.out.write_text(lessons_md(score_traits(data), len(data), json.loads(rp.read_text()) if (rp := a.out.parent / "retention.json").exists() else {}), encoding="utf-8")
     print(a.out.read_text(encoding="utf-8"))

@@ -14,6 +14,9 @@ Goal: one new stickman Short a day from GitHub Actions, no manual work, each one
 
 Run one: `python -m stickman.voice stickman/scenes/emu_war.json`, then `python -m stickman.scenes.emu_war`, then `python -m stickman.finish emu out.mp4`. Stills: `python -m stickman.scenes.emu_war still 0 3 8`.
 
+## Status 2026-12-29
+Live. Queue with fixed publish times (`assets/promo/stickman/manifest.json`), uploaded as scheduled videos by `stickman-daily.yml` twice a day. Slots 13:00, 17:00, 21:00 UTC. New videos are added with `python -m stickman.enqueue`. Kit of props in `kit.py`. One fixed narrator, locked in `cast.py`. Retention per line in `retention.py`, lessons in `learn.py`. Below is the original plan, kept for the gates and the Mozuk part.
+
 ## Phase 0: get uploads working again (do this first)
 1. No upload since 2026-12-06. Merge the Commons width fix (1600 to 1920, only standard widths are served now). Also change `pipeline/wikimedia.py` from 1080 to 1280.
 2. Since 2026-12-18 runs create no video row at all. Read the Actions logs, find the cause, fix it.

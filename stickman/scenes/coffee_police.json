@@ -1,0 +1,17 @@
+{
+ "name": "coffee_police",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "cheese",
+ "lines": [
+  "A king once hired four hundred men to sniff out coffee.",
+  "Prussia, seventeen eighty-one. Everybody loves coffee. The king hates it.",
+  "He says coffee money leaves the country. His advice? Drink beer instead.",
+  "Now only royal roasters may roast beans. Do it at home, and you're a criminal.",
+  "So he pays old soldiers to walk the streets, and follow their noses.",
+  "Smell coffee? Knock knock. Big fine. And the sniffer gets a quarter of it.",
+  "It lasted six years. People still drank coffee. But yes,"
+ ]
+}

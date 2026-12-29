@@ -1,0 +1,17 @@
+{
+ "name": "first_microwave",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "tomato",
+ "lines": [
+  "The first microwave oven was as tall as a man, and weighed three hundred and forty kilos.",
+  "The story goes, an engineer named Percy Spencer stood next to a radar machine. And his candy bar melted, in his pocket.",
+  "Normal people change their pants. Percy went to get popcorn.",
+  "It popped. So next, he tried an egg.",
+  "The egg exploded, in a coworker's face.",
+  "Perfect, they said. Let's put it in kitchens. For five thousand dollars.",
+  "Today it burns your tongue, and leaves the middle frozen. But remember,"
+ ]
+}

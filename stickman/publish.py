@@ -1,9 +1,10 @@
-"""Upload job: publish one stickman Short. Runs no generated code, it only handles finished files.
+"""Upload job: put finished stickman Shorts on YouTube as scheduled videos. Runs no generated code.
 
-python -m stickman.publish [--fresh DIR] [--limit 1]
+python -m stickman.publish [--fresh DIR]
 
-Order: the fresh video made today (if the make job delivered one), else the oldest unpublished video in
-assets/promo/stickman/manifest.json. So a broken token or a bad scene never means a silent day while the queue lasts.
+Every video in the queue (assets/promo/stickman/manifest.json) has a "publish_at" time. Videos due in the next
+HORIZON hours are uploaded now and YouTube makes them public at that minute, so late GitHub runs do not matter.
+A fresh video from the make job goes up too: private, or in the next free slot when STICKMAN_VISIBILITY is public.
 """
 from __future__ import annotations
 
@@ -12,7 +13,7 @@ import json
 import re
 import shutil
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from pipeline.state import DB_PATH, get_video, init_db, update_video
@@ -20,6 +21,9 @@ from pipeline.state import DB_PATH, get_video, init_db, update_video
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "assets" / "promo" / "stickman" / "manifest.json"
 SCENES = ROOT / "stickman" / "scenes"
+SLOTS_UTC = (13, 17, 21)   # 15:00, 19:00 and 23:00 in Sofia (winter time)
+HORIZON = timedelta(hours=40)
+MAX_PER_DAY = 7            # YouTube refused uploads past about 8 a day on 2026-09-22
 SLUG = re.compile(r"[a-z][a-z0-9_]{2,40}")
 
 
@@ -47,9 +51,34 @@ def candidates(fresh: dict | None, queue: list[dict], done: set[str]) -> list[di
     return [e for e in items if e["key"] not in done]
 
 
-def body(e: dict) -> dict:
+def next_slot(taken: set[str], after: datetime) -> str:
+    """First free slot after a moment, as an ISO time."""
+    day = after.replace(hour=0, minute=0, second=0, microsecond=0)
+    for d in range(400):
+        for h in SLOTS_UTC:
+            t = day + timedelta(days=d, hours=h)
+            if t > after and t.isoformat() not in taken:
+                return t.isoformat()
+    raise RuntimeError("no free slot in 400 days")
+
+
+def due(items: list[dict], now: datetime) -> list[dict]:
+    """Videos to upload in this run, soonest first."""
+    soon = [e for e in items if e.get("publish_at") and datetime.fromisoformat(e["publish_at"]) <= now + HORIZON]
+    return sorted(soon, key=lambda e: e["publish_at"])
+
+
+def body(e: dict, now: datetime | None = None) -> dict:
     return {"snippet": {"title": e["title"], "description": e["description"], "tags": e.get("tags", []), "categoryId": "27"},
-            "status": {"privacyStatus": e.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
+            "status": status(e, now or datetime.now(timezone.utc))}
+
+
+def status(e: dict, now: datetime) -> dict:
+    out = {"privacyStatus": e.get("privacy", "public"), "selfDeclaredMadeForKids": False}
+    at = e.get("publish_at")
+    if out["privacyStatus"] == "public" and at and datetime.fromisoformat(at) > now + timedelta(minutes=15):
+        out |= {"privacyStatus": "private", "publishAt": datetime.fromisoformat(at).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    return out
 
 
 def register(e: dict, youtube_id: str, db: Path = DB_PATH) -> None:
@@ -75,36 +104,42 @@ def keep_scene(folder: Path, slug: str) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fresh", type=Path)
-    ap.add_argument("--limit", type=int, default=1)
     a = ap.parse_args()
     from pipeline.upload import VIDEOS_LOG_PATH, _load_credentials
+    now = datetime.now(timezone.utc)
     log = json.loads(VIDEOS_LOG_PATH.read_text(encoding="utf-8"))
+    queue = json.loads(QUEUE.read_text(encoding="utf-8"))
+    done = {r["video_id"] for r in log}
     fresh = None
     try:
         fresh = read_fresh(a.fresh) if a.fresh and a.fresh.exists() else None
     except (KeyError, ValueError) as exc:
-        print(f"fresh video rejected, using the queue: {exc}")
-    todo = candidates(fresh, json.loads(QUEUE.read_text(encoding="utf-8")), {r["video_id"] for r in log})
-    print(f"fresh: {fresh['key'] if fresh else 'none'}, waiting: {len(todo)}")
+        print(f"fresh video rejected: {exc}")
+    if fresh:
+        taken = {e.get("publish_at") for e in queue} | {r.get("scheduled_publish_at") for r in log}
+        fresh["publish_at"] = next_slot(taken, now) if fresh["privacy"] == "public" else now.isoformat()
+    waiting = candidates(fresh, queue, done)
+    room = MAX_PER_DAY - sum(datetime.fromisoformat(r["uploaded_at"]).date() == now.date() for r in log)
+    todo = due(waiting, now)[:max(0, room)]
+    last = max([e["publish_at"] for e in waiting if e.get("publish_at")] + [r.get("scheduled_publish_at") or "" for r in log])
+    print(f"waiting: {len(waiting)}, uploading now: {len(todo)}, last planned video: {last}")
+    if last < (now + timedelta(hours=30)).isoformat():
+        print("::warning::The stickman queue ends in less than 30 hours. Make new videos.")
     if not todo:
-        print("::error::Nothing to publish: no new video was made and the queue is empty.")
-        return 1
+        return 0
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
     youtube = build("youtube", "v3", credentials=_load_credentials())
-    for e in todo[:a.limit]:
+    for e in todo:
         media = MediaFileUpload(str(e["path"]), mimetype="video/mp4", resumable=True)
         youtube_id = youtube.videos().insert(part="snippet,status", body=body(e), media_body=media).execute(num_retries=3)["id"]
-        print(f"uploaded {e['key']} ({e.get('privacy', 'public')}): https://youtu.be/{youtube_id}")
+        print(f"uploaded {e['key']} for {e['publish_at']}: https://youtu.be/{youtube_id}")
         log.append({"video_id": e["key"], "youtube_video_id": youtube_id, "uploaded_at": datetime.now(timezone.utc).isoformat(),
-                    "template": "stickman", "approach": None, "renderer": "stickman"})
+                    "template": "stickman", "approach": None, "renderer": "stickman", "scheduled_publish_at": e["publish_at"]})
         VIDEOS_LOG_PATH.write_text(json.dumps(log, indent=2), encoding="utf-8")
         register(e, youtube_id)
         if e is fresh:
             keep_scene(a.fresh, e["slug"])
-    left = len([e for e in todo[a.limit:] if e is not fresh])
-    if left < 2:
-        print(f"::warning::Only {left} ready video(s) left in the stickman queue.")
     return 0
 
 

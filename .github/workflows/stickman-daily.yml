@@ -1,23 +1,23 @@
 name: Stickman Daily
 
-# The daily Short since 2026-12-29 (owner: "i want the daily runs to be those stickmans").
-# make:    Opus writes and draws a new video. It runs code a model wrote, so it holds only the Claude token
-#          and a read-only checkout. It may fail: the publish job then takes a ready video from the queue.
-# publish: uploads one video. Holds the YouTube secrets and never runs generated code.
-# Videos Opus makes alone upload as PRIVATE until the repo variable STICKMAN_VISIBILITY is set to "public".
+# The stickman Shorts (since 2026-12-29). Two jobs:
+# publish: uploads the videos due in the next 40 hours as scheduled videos. Runs twice a day, safe to repeat.
+#          Holds the YouTube secrets and never runs generated code.
+# make:    optional. Opus writes and draws a new video on the runner. Only runs when the repo variable
+#          STICKMAN_AUTOMAKE is "on", because it needs a working CLAUDE_CODE_OAUTH_TOKEN (revoked in Dec 2026).
+#          It runs model-written code, so it holds only that token and a read-only checkout.
 
 on:
   schedule:
-    # GitHub starts these hours late on this repo, so 17:23 lands in the US evening window. No time guard on
-    # purpose: the old one cancelled whole days when a run slipped past midnight UTC (2026-12-29).
-    - cron: "23 17 * * *"
+    - cron: "23 5 * * *"
+    - cron: "23 15 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily = make + publish, queue = publish a ready video, test = render only, no upload"
+        description: "queue = upload what is due, daily = make a new one first, test = render only"
         type: choice
         options: [daily, queue, test]
-        default: daily
+        default: queue
       topic:
         description: "Optional topic for the new video"
         required: false
@@ -27,7 +27,7 @@ permissions: {}
 
 jobs:
   make:
-    if: github.event.inputs.mode != 'queue'
+    if: github.event.inputs.mode == 'daily' || github.event.inputs.mode == 'test' || (github.event.schedule == '23 5 * * *' && vars.STICKMAN_AUTOMAKE == 'on')
     runs-on: ubuntu-latest
     timeout-minutes: 100
     permissions:
@@ -101,13 +101,19 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m stickman.publish --fresh fresh
       - name: Update lessons
-        run: python -m stickman.learn || true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python -m stickman.retention || true
+          python -m stickman.learn || true
       - name: Commit
         if: always()
         run: |
           git config user.name "faceless-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state.db data/videos.json stickman/scenes stickman/lessons.md
+          git add state.db data/videos.json stickman/scenes stickman/lessons.md stickman/retention.json
           git diff --cached --quiet && exit 0
           git commit -m "Stickman daily: publish and lessons [skip ci]"
           for attempt in 1 2 3; do
