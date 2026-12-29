@@ -16,6 +16,9 @@ Written by `stickman/learn.py` from 322 real uploads. Do not edit by hand.
 - title has a number: **no** -> about 0.86x views (likely 0.70x to 1.06x, 207 videos)
 - topic: **facts** -> about 0.84x views (likely 0.68x to 1.03x, 130 videos)
 
+## Lines where viewers left
+- no data yet, needs videos that are 3 days old
+
 ## How to use this
 - 70% of videos follow the rules. 30% try one untested thing.
 - Change one trait at a time, and record it in `style_json.traits`.
