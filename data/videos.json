@@ -3088,5 +3088,13 @@
     "template": "stickman",
     "approach": null,
     "renderer": "stickman"
+  },
+  {
+    "video_id": "stickman-syrup-heist",
+    "youtube_video_id": "X2YTU7kPiUs",
+    "uploaded_at": "2026-12-29T08:07:23.801162+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman"
   }
 ]
