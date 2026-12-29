@@ -20,6 +20,7 @@ STYLES = ("normal", "mystery", "fast")
 START, END = datetime(2026, 12, 31, 13, tzinfo=timezone.utc), datetime(2027, 1, 6, 21, tzinfo=timezone.utc)
 SLOTS_UTC = (13, 17, 21)
 MIN_PER_STYLE, SURE, LAST_CALL = 6, 0.90, END + timedelta(days=17)
+GROUPS = ("everyday", "story")   # what the video is about, see TOPICS.md
 LIMITS = {"normal": (18, 32, 5, 8), "mystery": (18, 32, 5, 8), "fast": (10, 18, 4, 6)}   # seconds from, to, lines from, to
 
 
@@ -69,6 +70,13 @@ def next_style(queue: list[dict], stats: dict, now: datetime) -> str:
     return plan
 
 
+def next_group(queue: list[dict]) -> str:
+    """The queue started with 11 stories, 3 or 4 in each style. All new test videos are everyday topics. After that every third is a story."""
+    recent = [(e.get("traits") or {}).get("group") for e in queue][-2:]
+    slots = [e["publish_at"] for e in queue if e.get("publish_at")]
+    return "story" if slots and max(slots) >= END.isoformat() and recent == ["everyday"] * 2 else "everyday"
+
+
 def todo(queue: list[dict], now: datetime) -> int:
     last = max([now] + [datetime.fromisoformat(e["publish_at"]) for e in queue if e.get("publish_at")])
     missing = sum(1 for d in range(8) for h in SLOTS_UTC if last < (t := (START + timedelta(days=d)).replace(hour=h)) <= END)
@@ -80,7 +88,7 @@ def fetch() -> None:
     from googleapiclient.discovery import build
     from pipeline.upload import VIDEOS_LOG_PATH, _load_credentials
     now, stats = now_(), load(STATS, {})
-    style = {e["key"]: (e.get("traits") or {}).get("style") for e in load(QUEUE, [])}
+    traits = {e["key"]: e.get("traits") or {} for e in load(QUEUE, [])}
     ids = {}
     for r in load(VIDEOS_LOG_PATH, []):
         public = datetime.fromisoformat(r.get("scheduled_publish_at") or r["uploaded_at"])
@@ -93,21 +101,21 @@ def fetch() -> None:
                                    filters="video==" + ",".join(ids)).execute().get("rows", [])
         for vid, views, engaged, sec, pct, likes in rows:
             key, age = ids[vid]
-            stats[key] = {"style": style.get(key) or stats.get(key, {}).get("style"), "hours": age, "views": views, "stayed": round(100 * engaged / views) if views else None,
+            stats[key] = {**{t: traits.get(key, {}).get(t) or stats.get(key, {}).get(t) for t in ("style", "group")}, "hours": age, "views": views, "stayed": round(100 * engaged / views) if views else None,
                                "seconds": sec, "percent": round(pct, 1), "likes": likes}
     STATS.write_text(json.dumps(stats, indent=1) + "\n", encoding="utf-8")
     print(f"watch numbers for {len(stats)} video(s)")
 
 
-def table(stats: dict, v: dict) -> str:
+def table(stats: dict, v: dict, trait: str = "style", names: tuple = STYLES) -> str:
     def mid(x: list) -> str:
         x = sorted(i for i in x if i is not None)
         return f"{x[len(x) // 2]:.0f}" if x else "?"
-    rows = ["| Style | Videos | Stayed, not swiped | Seconds watched | Share watched | Views | Chance it is best |", "|---|---|---|---|---|---|---|"]
-    for k in STYLES:
-        g = [s for s in stats.values() if s.get("style") == k]
+    rows = [f"| {trait.capitalize()} | Videos | Stayed, not swiped | Seconds watched | Share watched | Views | Chance it is best |", "|---|---|---|---|---|---|---|"]
+    for k in names:
+        g = [s for s in stats.values() if s.get(trait) == k]
         rows.append(f"| {k} | {len(g)} | {mid([s['stayed'] for s in g])}% | {mid([s['seconds'] for s in g])} | {mid([s['percent'] for s in g])}% | "
-                    f"{mid([s['views'] for s in g])} | {format(v['chance'][k], '.0%') if v['chance'] else '?'} |")
+                    f"{mid([s['views'] for s in g])} | {format(v['chance'][k], '.0%') if k in v['chance'] else '?'} |")
     return "\n".join(rows)
 
 
@@ -116,7 +124,7 @@ def report() -> None:
     v = verdict(stats, now)
     line = (f"Winner: **{v['winner']}**. 2 of 3 new videos use it, the third keeps testing." if v["winner"]
             else f"No winner yet. Needs {MIN_PER_STYLE} videos per style and {SURE:.0%} certainty.")
-    text = f"## Style test\n{line}\n\n{table(stats, v)}\n"
+    text = f"## Style test\n{line}\n\n{table(stats, v)}\n\n{table(stats, {'chance': {}}, 'group', GROUPS)}\n"
     RESULT.write_text("# Style test result\n\nWritten by `stickman/trial.py`. Middle value per style.\n\n" + text.split("\n", 1)[1], encoding="utf-8")
     if LESSONS.exists():
         LESSONS.write_text(LESSONS.read_text(encoding="utf-8").split("\n## Style test")[0].rstrip() + "\n\n" + text, encoding="utf-8")
@@ -126,7 +134,7 @@ def report() -> None:
 def main(cmd: str) -> None:
     if cmd == "next":
         k = next_style(load(QUEUE, []), load(STATS, {}), now_())
-        print(f"STYLE: {k}\n\n" + (HERE / "TRIAL.md").read_text(encoding="utf-8").split(f"### {k}\n")[1].split("\n#")[0].strip())
+        print(f"TOPIC GROUP: {next_group(load(QUEUE, []))}\nSTYLE: {k}\n\n" + (HERE / "TRIAL.md").read_text(encoding="utf-8").split(f"### {k}\n")[1].split("\n#")[0].strip())
     elif cmd == "todo":
         print(todo(load(QUEUE, []), now_()))
     else:

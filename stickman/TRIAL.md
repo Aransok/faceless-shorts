@@ -6,6 +6,7 @@
 **Same in all:** narrator, voice, badge at 72% of the video, finished last sentence.
 **Score:** square root of (seconds watched x share watched), because YouTube ranks on both. "Stayed, not swiped" and views are shown next to it.
 **Winner:** at least 6 videos per style with 20+ views, and 90% certain. If nobody is certain, the test goes on by itself, at the latest until 23 January, then the best one is taken.
+**Topics:** the first 11 videos are stories, the last 10 are everyday topics (see TOPICS.md), spread evenly over the styles, so the test also shows which kind of topic works.
 **After:** 2 of 3 new videos use the winner, every third one keeps testing.
 
 ## Rules for all styles

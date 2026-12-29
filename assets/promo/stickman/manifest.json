@@ -21,7 +21,8 @@
       "topic": "animal history",
       "hook": "absurd claim",
       "setting": "outback",
-      "ending": "loop"
+      "ending": "loop",
+      "group": "story"
     }
   },
   {
@@ -46,7 +47,8 @@
       "topic": "ocean",
       "hook": "journey",
       "setting": "ocean",
-      "ending": "twist"
+      "ending": "twist",
+      "group": "story"
     }
   },
   {
@@ -71,7 +73,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "setting": "warehouse",
-      "ending": "loop"
+      "ending": "loop",
+      "group": "story"
     }
   },
   {
@@ -96,7 +99,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "setting": "bank",
-      "ending": "punchline"
+      "ending": "punchline",
+      "group": "story"
     },
     "publish_at": "2026-12-29T21:00:00+00:00",
     "lines": [
@@ -157,7 +161,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -221,7 +226,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -285,7 +291,8 @@
       "topic": "disaster",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -350,7 +357,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "normal"
+      "style": "normal",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -414,7 +422,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "mystery"
+      "style": "mystery",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -478,7 +487,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "fast"
+      "style": "fast",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -527,7 +537,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "mystery"
+      "style": "mystery",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -591,7 +602,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "fast"
+      "style": "fast",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -640,7 +652,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "normal"
+      "style": "normal",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -704,7 +717,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "fast"
+      "style": "fast",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -753,7 +767,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "normal"
+      "style": "normal",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -817,7 +832,8 @@
       "hook": "absurd claim",
       "ending": "punchline",
       "narrator": "explorer",
-      "style": "mystery"
+      "style": "mystery",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -891,7 +907,8 @@
       "hook": "wild claim",
       "setting": "1940s America",
       "ending": "punchline",
-      "style": "mystery"
+      "style": "mystery",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",
@@ -966,7 +983,8 @@
       "hook": "wild claim with a number",
       "setting": "navy ships at sea",
       "ending": "punchline",
-      "style": "normal"
+      "style": "normal",
+      "group": "story"
     },
     "category_id": "27",
     "template": "stickman",

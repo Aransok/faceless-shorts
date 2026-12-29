@@ -13,7 +13,7 @@ from stickman.publish import QUEUE, body, candidates, due, next_slot, read_fresh
 
 NOW = datetime(2026, 12, 30, 5, tzinfo=timezone.utc)
 
-META = {"slug": "new_story", "title": "A <b>title", "description": "d", "tags": ["a"], "traits": {"topic": "food", "style": "normal"}}
+META = {"slug": "new_story", "title": "A <b>title", "description": "d", "tags": ["a"], "traits": {"topic": "food", "style": "normal", "group": "everyday"}}
 
 
 class PublishTest(unittest.TestCase):

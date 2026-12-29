@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from stickman.trial import LIMITS
+from stickman.trial import GROUPS, LIMITS
 
 ROOT = Path(__file__).resolve().parent.parent
 SCENES, OUTDIR = ROOT / "stickman" / "scenes", ROOT / "out"
@@ -45,6 +45,8 @@ def check_meta(meta: dict, script: dict, timing: dict) -> list[str]:
     style = (meta.get("traits") or {}).get("style")
     if style not in LIMITS:
         return [f"traits.style must be one of {list(LIMITS)}, see python -m stickman.trial next"]
+    if meta["traits"].get("group") not in GROUPS:
+        bad.append(f"traits.group must be one of {GROUPS}, see stickman/TOPICS.md")
     a, b, low, high = LIMITS[style]
     if not a <= timing["dur"] <= b:
         bad.append(f"length {timing['dur']:.0f}s, wanted {a} to {b} for {style}")

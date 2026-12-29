@@ -3,7 +3,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 from stickman.make import check_meta
-from stickman.trial import END, SLOTS_UTC, START, STYLES, next_style, planned, todo, verdict
+from stickman.trial import END, SLOTS_UTC, START, STYLES, next_group, next_style, planned, todo, verdict
 
 NOW = datetime(2027, 1, 9, 6, tzinfo=timezone.utc)
 
@@ -45,6 +45,11 @@ class TrialTest(unittest.TestCase):
         self.assertEqual(todo(q, NOW - timedelta(days=10)), 3)
         self.assertEqual(todo([{"publish_at": "2027-01-06T17:00:00+00:00"}], NOW - timedelta(days=7)), 1)
         self.assertEqual(todo([{"publish_at": END.isoformat()}], NOW - timedelta(days=5)), 1)
+
+    def test_topics(self):
+        late = [{"publish_at": f"2027-01-0{d}T21:00:00+00:00", "traits": {"group": "everyday"}} for d in (6, 7)]
+        self.assertEqual(next_group([{"publish_at": START.isoformat(), "traits": {"group": "story"}}]), "everyday")
+        self.assertEqual(next_group(late), "story")
 
     def test_a_video_without_a_style_is_rejected(self):
         self.assertIn("traits.style", check_meta({"traits": {}}, {"lines": ["a."] * 6}, {"dur": 25})[0])
