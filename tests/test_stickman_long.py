@@ -24,6 +24,14 @@ class LongTest(unittest.TestCase):
         self.assertEqual(first, "2027-01-06T18:30:00+00:00")
         self.assertEqual(slot([first], now), "2027-01-13T18:30:00+00:00")
 
+    def test_picker_prefers_our_narrator(self):
+        import numpy as np
+        from stickman.voicelab.pick import pitch, score
+        t = np.arange(24000) / 24000
+        self.assertAlmostEqual(pitch(.3 * np.sin(2 * np.pi * 110 * t) + .1 * np.sin(2 * np.pi * 220 * t), 24000), 110, delta=2)
+        self.assertGreater(score(1, 110, 1), score(1, 180, 1))
+        self.assertGreater(score(1, 110, 1), score(.7, 110, 1))
+
 
 if __name__ == "__main__":
     unittest.main()

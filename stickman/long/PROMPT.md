@@ -18,7 +18,11 @@ FILES, with a new snake_case slug
 - `out/long.json`: `slug`, `title` (a question, max 60 characters), `description` (3 sentences, then "Sources: ..."), `tags` (8 to 12), `sources` (URLs you opened), `chapters` [[line number, name], ...], `traits` {topic, format}.
 
 DRAWING: always with `STICKMAN_WIDE=1`
-- `python -m stickman.voice stickman/long/<slug>.json` first. It takes about 10 minutes, run it in the background and wait.
+- The voice first. The owner picked the recorded version of our narrator for long videos ("this one I like"), so finish the script before you record it:
+  1. Commit and push `stickman/long/<slug>.json`, then start the recording on GitHub: `gh api -X POST repos/Aransok/faceless-shorts/actions/workflows/voice-lab.yml/dispatches -f ref=main -f 'inputs[script]=long/<slug>'`. It takes about 45 minutes. Draw the scenes meanwhile.
+  2. When that run is finished: `python -m stickman.voicelab.pick stickman/long/<slug>.json` keeps the best of 3 takes per line in `out/takes`.
+  3. `STICKMAN_TAKES=out/takes python -m stickman.voice stickman/long/<slug>.json`, about 5 minutes, in the background. It makes the sound, word times and mouth shapes.
+  A changed line needs a new recording. If the recording fails twice, run step 3 without `STICKMAN_TAKES`: that is the normal narrator voice, and also fine. Never bend the pitch, never use another voice.
 - A new picture for every line, and something changes inside most of them. The narrator (`host`) is in every shot, always in his own clothes, with hands and eyes that react.
 - Titles at the top, captions at the bottom (y 995 to 1060 stays free of anything important). Things people hold must touch their hands.
 - `thumb`: one funny moment, big faces, 2 to 4 huge words that are not the title.

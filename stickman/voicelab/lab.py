@@ -25,3 +25,4 @@ for i, line in enumerate(lines):
     wavs, sr = m.generate_voice_clone(text=line, language="English", **ref)
     sf.write(out / f"{i:03}.flac", np.asarray(wavs[0], "float32"), sr)
     print(f"{i + 1}/{len(lines)} {time.time() - t0:.0f}s", flush=True)
+(out / "lines.json").write_text(json.dumps(lines), encoding="utf-8")   # last, so it only exists when every line is recorded
