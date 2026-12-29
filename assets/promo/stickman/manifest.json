@@ -1,0 +1,22 @@
+[
+  {
+    "key": "stickman-emu-war",
+    "file": "emu.mp4",
+    "title": "20,000 Emus vs the Australian Army (The Emus Won)",
+    "description": "In 1932 Australia sent soldiers with two machine guns and 10,000 rounds to stop about 20,000 emus eating the wheat. By the army's own count it took ten bullets per bird, and the emus are still there.\n\nSources: National Geographic, Australian Geographic, Wikipedia (Emu War)\n\n#Shorts #history #animation",
+    "tags": ["emu war", "great emu war", "australia history", "funny history", "weird history", "stickman animation", "animated history", "facts"],
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman"
+  },
+  {
+    "key": "stickman-ocean-dive",
+    "file": "dive.mp4",
+    "title": "What You Pass on the Way Down to 10,898 Meters",
+    "description": "One long fall to the bottom of the ocean: the 40 m limit, the 332 m scuba record, the last sunlight, the Titanic, the deepest fish ever filmed, and the plastic bag waiting in the Mariana Trench.\n\nSources: Guinness World Records, JAMSTEC Deep-sea Debris Database\n\n#Shorts #ocean #animation",
+    "tags": ["mariana trench", "how deep is the ocean", "deep sea", "ocean facts", "titanic depth", "deepest fish", "stickman animation", "facts"],
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman"
+  }
+]

@@ -89,8 +89,9 @@ def main(manifest_path: Path) -> None:
             "video_id": entry["key"],
             "youtube_video_id": youtube_video_id,
             "uploaded_at": datetime.now(timezone.utc).isoformat(),
-            "template": "promo",
+            "template": entry.get("template", "promo"),
             "approach": None,
+            **({"renderer": entry["renderer"]} if entry.get("renderer") else {}),
         })
         # Written after every upload, so a later failure can't lose the
         # record of one that already went live.
