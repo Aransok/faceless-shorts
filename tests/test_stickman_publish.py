@@ -97,6 +97,7 @@ class PublishTest(unittest.TestCase):
         one = {**META, "sources": ["https://a.com/1", "https://www.a.com/2"]}
         self.assertIn("needs 2 independent sources", check_meta(one, script, timing))
         self.assertEqual(check_meta({**META, "sources": ["https://a.com", "https://b.org"]}, script, timing), [])
+        self.assertIn("wrong voice", " ".join(check_meta(one, {**script, "voice": "bm_george"}, timing)))
         self.assertIn("last line is not a finished sentence", check_meta(one, {"lines": ["a."] * 5 + ["But yes,"]}, timing))
 
 

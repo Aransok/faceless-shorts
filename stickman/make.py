@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCENES, OUTDIR = ROOT / "stickman" / "scenes", ROOT / "out"
 MODEL = os.environ.get("STICKMAN_MODEL", "claude-opus-5-6")
+VOICE = {"voice": "am_puck", "speed": 1.12, "pitch": 1.0}   # the narrator, chosen by the owner (the Maple Syrup Heist voice)
 TOOLS = "Read,Write,Edit,Glob,Grep,Bash,WebSearch,WebFetch"
 
 
@@ -43,6 +44,8 @@ def check_meta(meta: dict, script: dict, timing: dict) -> list[str]:
         bad.append(f"length {timing['dur']:.0f}s, wanted 18 to 40")
     if not 5 <= len(script["lines"]) <= 8:
         bad.append(f"{len(script['lines'])} lines")
+    if any(script.get(k, v) != v for k, v in VOICE.items()):
+        bad.append(f"wrong voice settings, must be {VOICE}")
     if script["lines"][-1].strip()[-1:] not in tuple(".!?"):
         bad.append("last line is not a finished sentence")
     if not 1 <= len(meta.get("title", "")) <= 100:
