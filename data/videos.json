@@ -3098,15 +3098,6 @@
     "renderer": "stickman"
   },
   {
-    "video_id": "stickman-cheese-bank",
-    "youtube_video_id": "PahbCfvfCuk",
-    "uploaded_at": "2026-12-29T08:36:23.623515+00:00",
-    "template": "stickman",
-    "approach": null,
-    "renderer": "stickman",
-    "scheduled_publish_at": "2026-12-29T21:00:00+00:00"
-  },
-  {
     "video_id": "stickman-carrot-lie",
     "youtube_video_id": "YijePO1pNok",
     "uploaded_at": "2026-12-29T08:36:24.862449+00:00",
