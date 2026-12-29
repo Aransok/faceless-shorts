@@ -897,5 +897,150 @@
         "Today it burns your tongue, and leaves the middle frozen."
       ]
     ]
+  },
+  {
+    "key": "stickman-sliced-bread-ban",
+    "file": "sliced_bread_ban.mp4",
+    "publish_at": "2027-01-03T17:00:00+00:00",
+    "title": "America Banned Sliced Bread for 7 Weeks in 1943",
+    "description": "In January 1943 the US government banned sliced bread to save wax paper, and families had to saw their own toast. The ban ended on March 8, after officials admitted it saved less than expected. Sources: Smithsonian Magazine, Mental Floss, Today I Found Out, Wikipedia. #Shorts #FoodHistory #History",
+    "tags": [
+      "sliced bread",
+      "sliced bread ban",
+      "food history",
+      "1943",
+      "wartime rationing",
+      "weird history",
+      "funny history",
+      "bread",
+      "american history",
+      "stickman animation"
+    ],
+    "sources": [
+      "https://www.smithsonianmag.com/smart-news/the-ridiculous-reason-why-the-us-enacted-a-wartime-ban-on-sliced-bread-salesand-why-it-didnt-last-long-180985834/",
+      "https://www.mentalfloss.com/food/time-us-government-banned-sliced-bread",
+      "https://www.todayifoundout.com/?p=3611",
+      "https://en.wikipedia.org/wiki/Sliced_bread"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "wild claim",
+      "setting": "1940s America",
+      "ending": "punchline"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        3.619,
+        "Sliced bread was once banned in America. Not bread. Just the slices."
+      ],
+      [
+        3.779,
+        8.72,
+        "Nineteen forty-three. Wartime. Sliced bread dries out fast, so it needs thicker wax paper."
+      ],
+      [
+        8.88,
+        12.381,
+        "To save paper, the government tells every bakery, stop slicing."
+      ],
+      [
+        12.541,
+        16.459,
+        "So families cut it themselves. Big knives. Sleepy mornings. Nervous thumbs."
+      ],
+      [
+        16.619,
+        20.335,
+        "One mom wrote to the New York Times. Twenty-two slices, in a hurry!"
+      ],
+      [
+        20.495,
+        22.902,
+        "And the paper? Bakers already had enough for months."
+      ],
+      [
+        23.062,
+        24.73,
+        "Seven weeks later, the ban was toast."
+      ]
+    ]
+  },
+  {
+    "key": "stickman-ice-cream-navy",
+    "file": "ice_cream_navy.mp4",
+    "publish_at": "2027-01-03T21:00:00+00:00",
+    "title": "The US Navy Spent $1,000,000 on an Ice Cream Ship",
+    "description": "In 1945 the US Navy borrowed a concrete barge with no engine and turned it into a floating ice cream factory for its small ships in the Pacific. It could make ten gallons every seven minutes, and destroyers that rescued pilots were paid back in ice cream too.\n\nSources: Military Times, Task & Purpose, Military.com, Ripley's, We Are The Mighty\n\n#Shorts #History #IceCream",
+    "tags": [
+      "ice cream",
+      "ice cream barge",
+      "us navy",
+      "navy history",
+      "food history",
+      "world war 2 history",
+      "weird history",
+      "concrete ship",
+      "funny history",
+      "true story",
+      "stickman animation"
+    ],
+    "sources": [
+      "https://www.militarytimes.com/off-duty/military-culture/2021/07/21/that-time-the-navy-spent-a-million-dollars-on-an-ice-cream-barge/",
+      "https://taskandpurpose.com/news/navy-ice-cream-ship-booze.md",
+      "https://www.military.com/history/why-us-navy-operated-fleet-of-ice-cream-ships-during-world-war-ii.html",
+      "https://www.ripleys.com/stories/wartime-ice-cream-the-secret-weapon-to-boosting-morale",
+      "https://www.wearethemighty.com/mighty-trending/navy-tradition-ice-cream-pilots/",
+      "https://forums.kitmaker.net/t/the-ice-cream-barge/44271"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "wild claim with a number",
+      "setting": "navy ships at sea",
+      "ending": "punchline"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        3.51,
+        "The US Navy once spent a million dollars on an ice cream ship."
+      ],
+      [
+        3.67,
+        8.443,
+        "In nineteen fourteen, it banned alcohol on board. Sailors fell for ice cream instead."
+      ],
+      [
+        8.603,
+        11.382,
+        "But small ships had no ice cream machine. Tragic."
+      ],
+      [
+        11.542,
+        15.326,
+        "So the Navy borrowed a giant barge. Made of concrete. With no engine."
+      ],
+      [
+        15.486,
+        19.005,
+        "Tugboats dragged it around, making ten gallons every seven minutes."
+      ],
+      [
+        19.165,
+        22.019,
+        "Rescue a lost pilot? His carrier paid you in ice cream."
+      ],
+      [
+        22.178,
+        23.832,
+        "So where is it now? Nobody knows."
+      ]
+    ]
   }
 ]

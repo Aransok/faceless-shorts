@@ -137,18 +137,14 @@ def s5(c,t,u,m):
         for q in range(9): f=prog(t,b+.05+q*.13,b+.6+q*.13); roll(c,520+(q*181)%440,lerp(200,1680-(q%3)*106,f*f),1.1,(q*47+260*(1-f)) if f<1 else (q*23)%24-12,210) if f>0 else 0
         me(c,290,1740,1.5,t,m,look=(.6*math.sin(t*5),-.7),lh=(-90,-100),rh=(90,-100),mood=1,smile=-.3); [roll(c,20+q*210,1800+(q%2)*20,1.2,(q*31)%20-10,220) for q in range(5)]; tag(c,'OOPS',300,210,b,t,'#FFE14D'); tag(c,'MONTHS OF PAPER',455,96,w('months')-.3,t,INK,'#fff6e6',rot=2)
 def s6(c,t,u,m):
-    a=w('ban',-1)-.1; b=w('Best')-.12
+    a=w('ban',-1)-.1; b=w('toast',-1)+.45
     if t<a:
         full(c,('#7cc4e8','#fff0cf')); ground(c,1480,('#8a4a3a','#5a2a24')); k=smooth(prog(t,A[6]+.1,A[6]+.6)); cell(c,715,1640,520,860); bars(c,715,1640,520,860,k); slice_(c,lerp(715,690,k),lerp(1510,1435,k)-50*abs(math.sin(t*9))*k,1.52,6*math.sin(t*9)*k,'D',t,look=-.5,smile=1,mood=.2,arms=((-30,-90),(30,-90)),legs=True)
         me(c,225,1700,1.42,t,m,look=(.9,-.1),lh=(-70,-90),rh=(80,-100),smile=1,mood=.3); tag(c,'7 WEEKS LATER',300,145,A[6],t,'#ffffff')
-    elif t<b:
+    else:
         room(c,t,('#5fc0a0','#2f8f7a'),deco='tile'); 
         for q in range(3): f=prog(t,w('toast',-1)-.18+q*.06,b+.35); slice_(c,560+q*150,1330-(610-q%2*110)*math.sin(f*math.pi*.62) if f>0 else 1330,.85,(q-1)*16*f,'D',t,look=0,dry=.25,smile=1,arms=((-20,-80),(20,-80)))
         box(c,450,1190,520,270,'#dfe6ee',60,14); box(c,480,1215,460,26,'#8792aa',12,0); c.drawLine(520,1290,520,1390,line('#ffffff',16)); box(c,955,1270,44,70,'#e2392f',10,9); text(c,'THE BAN',710,1380,'big',96,INK); table(c,1460)
         me(c,220,1740,1.4,t,m,look=(.8,-.8),lh=(-70,-60),rh=(90,-100),smile=1,mood=.4); tag(c,'TOAST!',300,210,w('toast',-1)-.12,t,'#FFE14D')
-    else:
-        burst(c,t,'#ffc93c','#f0702e',690,1200); box(c,470,1490,460,420,'#ffd23c',10,13); text(c,'1',700,1765,'big',190,INK); slice_(c,700,1430,1.25,4*math.sin(t*6),'D',t,look=-.5,smile=1,arms=((-20,-90),(20,-90)),legs=True,hatf=crown)
-        [box(c,(k*173+t*60)%1200-60,(k*227+t*420)%1500,22,34,['#e2392f','#3a8fd9','#ffffff','#2f8f5b'][k%4],4,5) for k in range(20) if not (190<(k*227+t*420)%1500<520)]
-        me(c,225,1700,1.42,t,m,look=(.9,-.2),rh=(115,-80+wave_(t)),lh=(-70,50),smile=1,mood=.3); tag(c,'BEST THING',290,165,b,t,'#ffffff'); tag(c,'SINCE...',445,125,w('since')-.1,t,'#ffffff','#e2392f',rot=2)
 draw=play(X,[s0,s1,s2,s3,s4,s5,s6])
 if __name__=='__main__': cli('sliced_bread_ban',draw,X.dur)

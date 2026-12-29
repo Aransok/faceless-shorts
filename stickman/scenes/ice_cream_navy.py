@@ -140,7 +140,7 @@ def s5(c,t,u,m):
         if t>w('paid')-.15: tub(c,880,lerp(700,1226+d,prog(t,w('paid')-.15,w('paid')+.08)),.72,'YUM')
         me(c,215,1760,1.45,t,m,look=(.8,-.5),lh=(-80,50),rh=(90,-100),mood=.3,smile=1); tag(c,'FAIR TRADE',300,180,p,t,'#FFE14D'); tag(c,'PILOT = ICE CREAM',440,100,w('paid'),t,INK,'#fff6e6',rot=2)
 def s6(c,t,u,m):
-    n=w('Nobody')-.1; y=w('yes')-.12; burst(c,t,'#5cc0e8','#2a6fb0',690,1050); r=2.5*math.sin(t*3); ground(c,1400,('#2f6fae','#1b4474')); shadow(c,700,1470,620)
+    n=w('Nobody')-.1; y=w('knows')+.4; burst(c,t,'#5cc0e8','#2a6fb0',690,1050); r=2.5*math.sin(t*3); ground(c,1400,('#2f6fae','#1b4474')); shadow(c,700,1470,620)
     with at(c,700,1460,pop(t,A[6]-.1,.35),r):
         poly(c,[(-230,-640),(230,-640),(150,-790),(-150,-790)],'#ffffff',12); box(c,-150,-850,300,70,'#e9edf5',6,12); box(c,-230,-640,460,650,'#ffffff',6,12); c.drawRect(skia.Rect.MakeXYWH(-224,-634,448,130),fill('#e2392f')); text(c,'MISSING',0,-525,'big',118,'#ffffff'); text(c,'MILK',0,-685,'big',80,'#3b82f6')
         box(c,-195,-475,390,300,'#a5e0f0',4,8); c.save(); c.clipRect(skia.Rect.MakeXYWH(-191,-471,382,292)); barge(c,0,-225,.33,t,'D'); c.drawRect(skia.Rect.MakeXYWH(-200,-222,400,60),fill('#2f8fc0')); c.restore(); c.drawRect(skia.Rect.MakeXYWH(-195,-475,390,300),line(INK,8)); text(c,'HAVE YOU',0,-105,'big',66,INK); text(c,'SEEN ME?',0,-35,'big',66,INK)
