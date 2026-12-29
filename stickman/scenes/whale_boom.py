@@ -19,7 +19,7 @@ def s2(c,t,u,m):
 def s3(c,t,u,m):
     e=w('seagulls')-.2; burst(c,t,'#3f8fd0','#205a96'); box(c,330,680,660,560,'#fff6e6',14); text(c,'THE PLAN',660,770,'big',80,INK); whale(c,520,930,.3,t,False); boom(c,760,880,70,t); [box(c,430+k*70,1010+20*(k%2),34,26,'#e88a9a',6,6) for k in range(6)] if t>w('Tiny')-.1 else 0; t>e and [gull(c,440+k*150,1160,.75,t) for k in range(4)]; boss(c,230,1720,1.45,t,m,look=(.8,-.6),rh=(130,-150),mood=-.2,smile=.7); tag(c,'GENIUS PLAN',300,150,A[3],t,'#FFE14D')
 def s4(c,t,u,m):
-    beach(c,t); whale(c,620,1300,.9,t); [dynamite(c,330+k*130,1460+20*(k%2),.7,t,5,True) for k in range(6)]; boss(c,240,1760,1.35,t,m,look=(.6,-.2),lh=(-60,-70),rh=(60,-70),mood=.6,smile=.3); n=3 if t<w('Two')-.05 else 2 if t<w('One')-.05 else 1; tag(c,str(n),470,380,[0,w('One')-.05,w('Two')-.05,A[4]][n],t,'#e2392f',rot=0)
+    beach(c,t); whale(c,620,1300,.9,t); [dynamite(c,330+k*130,1460+20*(k%2),.7,t,5,True) for k in range(6)]; boss(c,240,1760,1.35,t,m,look=(.6,-.2),lh=(-60,-70),rh=(60,-70),mood=.6,smile=.3); n=3 if t<w('Two')-.05 else 2 if t<w('One')-.05 else 1; tag(c,'WHALE + DYNAMITE',600,96,-1,t,INK,'#fff6e6',rot=2); tag(c,str(n),470,380,[0,w('One')-.05,w('Two')-.05,-1][n],t,'#e2392f',rot=0)
 def s5(c,t,u,m):
     f=w('flattened')-.15; b=1-prog(u,0,.9); cam(c,1,540+boil(t*4,1,34*b),960+boil(t*4,2,34*b)); beach(c,t,('#c98a6a','#e8b88a','#fff0cf'))
     if u<1.0: boom(c,600,1150,760*out(u/.35)*(1-.25*u),t)

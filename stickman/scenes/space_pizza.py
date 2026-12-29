@@ -7,13 +7,14 @@ def iss(c,x,y,s=1.,rot=0):
 def cosmo(c,x,y,s,t,m=None,**k): guy(c,x,y-(m[1]*5 if m is not None else 0),s,t,m,shirt='#eef1f7',hatfn=k.pop('hf',bubble),**k)
 def cabin(c,t): full(c,('#9aa6b8','#6b778a')); [box(c,60+k*330,620+r*330,290,290,'#c3cbdc',20) for k in range(3) for r in range(3)]; circ(c,540,760,110,'#0b0e2a',20); c.drawCircle(560,860,60,fill('#2f7fc8',.0))
 def s0(c,t,u,m):
-    cam(c,1.02+.05*prog(t,0,3)); space(c,t,30); earth(c); iss(c,790,700,.8,-8); pizza(c,740,1090+16*math.sin(t*3),1.15,t*40); cosmo(c,320,1640,1.45,t,m,look=(.8,-.4),rh=(130,-90+wave_(t)),lh=(-90,40),smile=.7,mood=.3); tag(c,'$1,000,000',280,170,-1,t,'#8dffb0'); tag(c,'FOR ONE PIZZA',430,104,-1,t,INK,'#fff6e6',rot=2)
+    burst(c,t,'#ff9a3c','#c2392f',720,1150); [cash(c,(k*211)%1080,(k*307+t*420)%2000-60,.9,k*31+t*60) for k in range(16)] if 'cash' in globals() else None
+    pizza(c,730,1190+16*math.sin(t*3),1.7,t*30); me(c,270,1700,1.5,t,m,look=(.8,-.3),rh=(130,-90+wave_(t)),mood=.9,smile=-.1); tag(c,'$1,000,000',280,170,-1,t,'#8dffb0'); tag(c,'PIZZA. TO WHERE?',430,104,-1,t,INK,'#fff6e6',rot=2)
 def s1(c,t,u,m):
     f=w('Four')-.1; cy_=lerp(0,900,smooth(prog(t,f,A[2]-.3))); c.save(); c.translate(0,cy_); c.drawRect(skia.Rect.MakeLTRB(-400,-1600,W+400,2400),skia.Paint(Shader=grad(-1200,1700,['#05061a','#1a1a4e','#5cb8e8','#bfe6ef']))); [c.drawCircle((k*197)%W,-900+(k*131)%900,2+k%3,fill('#ffffff',.8)) for k in range(60)]; iss(c,640,-180,1.1,5); ground(c,1500,('#7cb85a','#3f7d3c')); 
     with at(c,760,1600): box(c,-130,-60,220,50,'#c23a3a',20); poly(c,[(60,-60),(110,-170),(90,-60)],'#c23a3a'); [circ(c,q,0,42,INK,0) for q in(-90,90)]; box(c,-160,-150,120,90,'#fff6e6',6)
     c.restore(); me(c,300,1700+cy_*.0,1.45,t,m,look=(.2,-.9),lh=(-90,50),rh=(100,-110),shirt='#c23a3a',hatfn=cap,mood=.8); tag(c,'ADDRESS: SPACE',290,130,A[1]+.5,t,'#FFE14D'); t>f and tag(c,f'{int(400*prog(t,f,A[2]-.4))} km UP',430,110,f,t,INK,'#fff6e6',rot=2)
 def s2(c,t,u,m):
-    r=w('rocket')-.2; cam(c,1,540+boil(t*3,1,7*(t>r)),960+boil(t*3,2,7*(t>r))); land(c,t,y=1450,gr=('#a8a08a','#7a735e'),sun=None); y=lerp(1470,200,prog(t,r+.1,A[3]+.6)**2) if t>r else 1470; rocket(c,730,y,1.5,t,0,t>r); 
+    r=w('rocket')-.2; cam(c,1,540+boil(t*3,1,7*(t>r)),960+boil(t*3,2,7*(t>r))); land(c,t,y=1450,gr=('#a8a08a','#7a735e'),sun=None); y=lerp(1470,200,prog(t,r+.1,A[4]+.6)**2) if t>r else 1470; rocket(c,730,y,1.5,t,0,t>r); 
     with at(c,730,y-450,.42): pizza(c,0,0,1)
     if t>r: [circ(c,560+k*60,1500+20*math.sin(k*3+t*9),70+20*(k%3),'#ffffff',0) for k in range(7)]
     me(c,260,1720,1.4,t,m,look=(.8,-.5),rh=(110,-90),shirt='#c23a3a',hatfn=cap,smile=.8); tag(c,'2001',300,220,A[2],t,'#FFE14D')

@@ -6,12 +6,21 @@
  "gap": 0.16,
  "music": "tomato",
  "lines": [
-  "The first microwave oven was as tall as a man, and weighed three hundred and forty kilos.",
-  "The story goes, an engineer named Percy Spencer stood next to a radar machine. And his candy bar melted, in his pocket.",
+  "One melted candy bar changed your kitchen forever.",
+  "The story goes, an engineer named Percy Spencer stood next to a radar machine. And the candy in his pocket melted.",
   "Normal people change their pants. Percy went to get popcorn.",
   "It popped. So next, he tried an egg.",
   "The egg exploded, in a coworker's face.",
-  "Perfect, they said. Let's put it in kitchens. For five thousand dollars.",
+  "So what did they build? The first microwave. Tall as a man, and three hundred and forty kilos.",
   "Today it burns your tongue, and leaves the middle frozen."
+ ],
+ "shots": [
+  7,
+  1,
+  2,
+  3,
+  4,
+  0,
+  6
  ]
 }

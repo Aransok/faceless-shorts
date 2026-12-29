@@ -173,12 +173,14 @@ jobs:
         run: |
           python -m stickman.retention || true
           python -m stickman.learn || true
+          python -m stickman.trial fetch || true
+          python -m stickman.trial report || true
       - name: Commit
         if: always()
         run: |
           git config user.name "faceless-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add state.db data/videos.json stickman/scenes stickman/lessons.md stickman/retention.json
+          git add state.db data/videos.json stickman/scenes stickman/lessons.md stickman/retention.json stickman/trial_stats.json stickman/trial_result.md
           git diff --cached --quiet && exit 0
           git commit -m "Stickman daily: publish and lessons [skip ci]"
           for attempt in 1 2 3; do

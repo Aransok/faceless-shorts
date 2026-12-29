@@ -52,6 +52,10 @@ class T:
     def __init__(s,name):
         s.name=name; s.dir=OUT/name; s.__dict__.update(json.load(open(s.dir/'t.json')))
         s.mt=[m[0] for m in s.mouth]; s.n=int(round(s.dur*FPS))
+        # "shots" in the script re-cuts a scene: line i is drawn by shot shots[i]. raw = spoken order, lines[k] = when shot k is on screen
+        s.raw=s.lines; s.shots=s.__dict__.get('shots') or list(range(len(s.raw)))
+        if s.shots!=list(range(len(s.raw))):
+            at=dict(zip(s.shots,s.raw)); s.lines=[at.get(k) or [min([v[0] for q,v in at.items() if q>k],default=s.raw[-1][1])]*2 for k in range(max(s.shots)+1)]
         s.cards=[]; cur=[]
         for i,w in enumerate(s.words):
             cur.append(w); L=sum(len(x['w'])+1 for x in cur); nx=s.words[i+1] if i+1<len(s.words) else None
@@ -64,10 +68,10 @@ class T:
         return o
     def word(s,sub,n=0):
         h=[w for w in s.words if sub.lower() in w['w'].lower()]; return h[n]['s']
-    def talking(s,t): return any(a<=t<=b for a,b in s.lines)
+    def talking(s,t): return any(a<=t<=b for a,b in s.raw)
     def badge(s,c,t,y=575):
         """Like + Subscribe, on screen only: a hand taps both buttons. No words spoken."""
-        t0=s.dur*.56; u=t-t0
+        t0=s.dur*.72; u=t-t0
         if not 0<=u<=2.9: return
         k=back(u/.25) if u<2.6 else 1-(u-2.6)/.3; ink='#1b1420'
         c.save(); c.translate(W/2,y); c.scale(k,k); lk,sb=u>.75,u>1.45

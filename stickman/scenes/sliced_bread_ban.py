@@ -67,14 +67,14 @@ def table(c,y=1420,co='#c98a4a'): box(c,-400,y,W+800,54,co,4,11); c.drawRect(ski
 def crumbs(c,x,y,t,n=12): [circ(c,x+((k*.618)%1-.5)*230*(1+u),y-60*math.sin(u*3.1)+130*u*u,9,CB,4) for k in range(n) for u in[(t*1.9+k/n)%1]]
 # ---- shots
 def s0(c,t,u,m):
-    n=w('Not')-.1; j=w('Just')-.1
+    n=99; j=w('reason')-.1
     if n<t<j:
         burst(c,t,'#7fcf8a','#2f8f5b',720,1250); box(c,480,1480,480,400,'#fff6e6',10,12); loaf(c,660,1480,1.35*pop(t,n,.2),0,face='D',t=t); oval(c,660,1085-10*math.sin(t*6),110,24,'#ffd23c',9) if t>n+.15 else 0
         me(c,240,1700,1.4,t,m,look=(.9,-.1),rh=(130,-70),lh=(-80,50),mood=.4,smile=.7); tag(c,'BREAD',290,180,n,t,'#ffffff'); tag(c,'LEGAL',440,120,n+.1,t,'#ffffff','#2f8f5b',rot=2); return
     z=1.04+.04*prog(t,0,2) if t<n else lerp(1.05,1.13,out(prog(t,j,j+.3))); cam(c,z,540,1060 if t<n else 1090); full(c,('#ffb52e','#e2592f')); [c.drawRect(skia.Rect.MakeXYWH(k*120,-400,60,2700),fill('#ffffff',.07)) for k in range(-4,14)]; ground(c,1480,('#8a4a3a','#5a2a24'))
     cell(c,715,1640,520,860); q=9*math.sin(t*20) if t>j else 0; slice_(c,715+q,1510,1.52,2*math.sin(t*3),'C' if t>j else 'X',t,look=-.6,smile=-.9,mood=1,arms=((-6,-40),(6,-40))); bars(c,715,1640,520,860)
     me(c,225,1700,1.42,t,m,look=(.9,-.1),rh=(100,-90+wave_(t)),lh=(-70,50),mood=.8,smile=-.2,blink=t>.4)
-    tag(c,'SLICED BREAD',290,158,-1,t,'#ffffff'); tag(c,'BANNED' if t<n else 'ILLEGAL',445,130,-1 if t<n else j,t,'#ffffff','#e2392f',rot=2)
+    tag(c,'SLICED BREAD',290,158,-1,t,'#ffffff'); tag(c,'BANNED' if t<j else 'BUT WHY?',445,130,-1 if t<j else j,t,'#ffffff','#e2392f',rot=2)
 def s1(c,t,u,m):
     b=w('Sliced',1)-.1; p=w('needs')-.15
     if t<b:

@@ -166,11 +166,19 @@ def ship(c,x,y,s=1.,t=0,flag='#e2392f',co='#8a5a34'):
         blob(c,[(-200,-90),(-150,-60),(150,-60),(220,-110),(170,20),(-140,20)],co)
 def waves(c,t,y,cols=('#2f8fc0','#15507f'),amp=16):
     for k,(dy,co) in enumerate(((0,mix(cols[0],'#ffffff',.25)),(50,cols[0]),(150,mix(*cols,.5)),(330,cols[1]))): p=[(x,y+dy+amp*math.sin(x*.012+t*(1.6+k*.3)+k*2)) for x in range(-400,W+401,30)]; c.drawPath(path([(-400,H+400)]+p+[(W+400,H+400)],True),fill(co)); k==0 and c.drawPath(path(p),line('#ffffff',9,.9))
+from contextlib import contextmanager
+@contextmanager
+def hidden(c,on=True,color='#1b1420'):
+    """everything drawn inside becomes one dark silhouette, for a mystery"""
+    if on: c.saveLayer(None,skia.Paint(ColorFilter=skia.ColorFilters.Blend(col(color),skia.BlendMode.kSrcIn)))
+    try: yield
+    finally:
+        if on: c.restore()
 def play(X,shots,cap=None,name=None):
     """returns draw(): picks the shot, runs it inside a saved canvas, then puts the caption on top"""
-    L=X.lines; cap=cap or {}
+    L=X.raw; cap=cap or {}
     def draw(c,t,i):
-        s=shot_at(L,t); c.save(); shots[s](c,t,t-L[s][0],X.m(t)); c.restore(); y=cap.get(s,1510); X.caption(c,t,y(t) if callable(y) else y)
+        i_=shot_at(L,t); s=X.shots[i_]; c.save(); shots[s](c,t,t-L[i_][0],X.m(t)); c.restore(); y=cap.get(s,1510); X.caption(c,t,y(t) if callable(y) else y)
     return draw
 def me(c,x,y,s,t,m=None,**k): shadow(c,x,y+8,200*s); guy(c,x,y-(m[1]*7 if m is not None else 0),s,t,m,**k)
 def wave_(t,v=8,a=12): return a*math.sin(t*v)

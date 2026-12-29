@@ -14,6 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from stickman.trial import LIMITS
+
 ROOT = Path(__file__).resolve().parent.parent
 SCENES, OUTDIR = ROOT / "stickman" / "scenes", ROOT / "out"
 MODEL = os.environ.get("STICKMAN_MODEL", "claude-opus-5-6")
@@ -40,9 +42,13 @@ def ask_opus(topic: str) -> None:
 def check_meta(meta: dict, script: dict, timing: dict) -> list[str]:
     """Problems that must stop a video. Empty list means fine."""
     bad, words = [], " ".join(script["lines"])
-    if not 18 <= timing["dur"] <= 40:
-        bad.append(f"length {timing['dur']:.0f}s, wanted 18 to 40")
-    if not 5 <= len(script["lines"]) <= 8:
+    style = (meta.get("traits") or {}).get("style")
+    if style not in LIMITS:
+        return [f"traits.style must be one of {list(LIMITS)}, see python -m stickman.trial next"]
+    a, b, low, high = LIMITS[style]
+    if not a <= timing["dur"] <= b:
+        bad.append(f"length {timing['dur']:.0f}s, wanted {a} to {b} for {style}")
+    if not low <= len(script["lines"]) <= high:
         bad.append(f"{len(script['lines'])} lines")
     if any(script.get(k, v) != v for k, v in VOICE.items()):
         bad.append(f"wrong voice settings, must be {VOICE}")

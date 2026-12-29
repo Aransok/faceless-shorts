@@ -11,7 +11,7 @@ def machine(c,x,y,t):
 def s0(c,t,u,m):
     k_=w('three')-.1; cam(c,1.02+.04*prog(t,0,4)); room(c,t,('#c98a5a','#e8c08a'),('#a85a4a','#7a3a30'),deco='tile'); oven(c,740,1700,1.15,t); me(c,280,1710,1.5,t,m,look=(.8,-.6),rh=(130,-80+wave_(t)),mood=.8,smile=.1); tag(c,'FIRST MICROWAVE',280,124,-1,t,'#FFE14D'); tag(c,'340 KILOS',420,120,k_,t,'#ffffff','#e2392f',rot=2)
 def s1(c,t,u,m):
-    me_=w('melted')-.1; lab(c,t); machine(c,890,1690,t); percy(c,590,1690,1.35,t,look=(.4,0) if t<me_ else (0,1),lh=(-90,40),rh=(80,50),mood=.1 if t<me_ else 1,smile=.4 if t<me_ else -.7)
+    me_=w('melted',-1)-.1; lab(c,t); machine(c,890,1690,t); percy(c,590,1690,1.35,t,look=(.4,0) if t<me_ else (0,1),lh=(-90,40),rh=(80,50),mood=.1 if t<me_ else 1,smile=.4 if t<me_ else -.7)
     if t>me_: q=prog(t,me_,me_+1); blob(c,[(555,1480),(625,1480),(620,1500+110*q),(600,1500+60*q),(585,1500+140*q),(562,1500+50*q)],'#5a3018',8)
     me(c,210,1750,1.3,t,m,look=(.8,-.2),rh=(110,-60),mood=.2); tag(c,'PERCY SPENCER',300,134,w('Percy')-.1,t,'#ffffff') if t<me_ else tag(c,'WARM POCKET',300,150,me_,t,'#FFE14D')
 def s2(c,t,u,m):
@@ -20,7 +20,7 @@ def s2(c,t,u,m):
     else: percy(c,600,1690,1.4,t,look=(.6,0),rh=(110,-60),mood=-.5,smile=1.2); bucket(c,770,1430,.8,t); tag(c,'PERCY: SNACKS',300,140,p-.5,t,'#FFE14D')
     me(c,220,1750,1.3,t,m,look=(.8,-.2),rh=(110,-50))
 def s3(c,t,u,m):
-    e=w('next')-.1; burst(c,t,'#3f8f8a','#1f5a5e'); machine(c,860,1690,t) if t<e else None
+    e=w('next',-1)-.1; burst(c,t,'#3f8f8a','#1f5a5e'); machine(c,860,1690,t) if t<e else None
     if t<e: kernels(c,640,1300,t,20,220); tag(c,'POP! POP!',300,190,A[3],t,'#FFE14D')
     else: k=pop(t,e); oval(c,760,1500,150*k,200*k,'#fff6e6',12); eyes(c,760,1440,2.2*max(.01,k),-.2,0); mouth(c,760,1570,90,np.array(MS['B']),-.8,9,INK); [c.drawLine(640+q*60,1240,630+q*70,1180,line(INK,8)) for q in(0,4)]; tag(c,'EGG: NERVOUS',300,150,e+.2,t,'#ffffff')
     me(c,260,1720,1.45,t,m,look=(.8,-.2),rh=(120,-60),smile=.8)
@@ -36,5 +36,10 @@ def s5(c,t,u,m):
 def s6(c,t,u,m):
     f=w('frozen')-.6; room(c,t,('#5a6ab8','#a8b4e8'),('#8d6a4c','#5a3d2a'),deco='stripe'); box(c,540,1470,460,40,'#a8703f',6); [box(c,q,1500,36,220,'#7a4a2a',4) for q in(570,930)]; box(c,590,1200,370,270,'#3b4250',16,14); box(c,620,1230,240,210,'#ffe48f',8,9); pizza(c,740,1360,.62,t*50 if t<f else 0,ky=.45); [box(c,884,1240+k*48,50,34,'#e9edf5',6,6) for k in range(4)]; t>f and [text(c,'*',690+k*44,1370,'big',90,'#7fe0ff',1,6,INK) for k in range(3)]
     me(c,260,1720,1.45,t,m,look=(.7,0),lh=(-90,40),rh=(24,-90) if t<f else (110,-40),mood=1,smile=-.6); t<f and circ(c,290,1260,0,'#f0607a',0); tag(c,'LAVA OUTSIDE',300,140,A[6]+.2,t,'#ff8a3d') if t<f else tag(c,'ICE INSIDE',300,170,f,t,'#7fe0ff')
-draw=play(X,[s0,s1,s2,s3,s4,s5,s6])
+def s7(c,t,u,m):
+    burst(c,t,'#ff8fb0','#8a2f5e',720,1200)
+    with at(c,730,1330,1.5,8+3*math.sin(t*4)):
+        q=.5+.5*prog(t,0,2.5); blob(c,[(-130,-250),(130,-250),(136,120),(90,130+120*q),(50,130),(10,130+190*q),(-40,130),(-80,130+90*q),(-136,120)],'#6b3a1f',12); [box(c,-104+(k%2)*108,-222+(k//2)*112,92,94,'#8a4e2a',10,7) for k in range(6)]; eyes(c,0,-60,1.5); mouth(c,0,30,74,np.array(MS['C']),-.8,8,INK)
+    me(c,260,1720,1.5,t,m,look=(.9,-.3),rh=(130,-90+wave_(t)),mood=.9,smile=.1); tag(c,'MELTED CANDY BAR',280,120,-1,t,'#FFE14D'); tag(c,'CHANGED YOUR KITCHEN',415,84,-1,t,INK,'#fff6e6',rot=2)
+draw=play(X,[s0,s1,s2,s3,s4,s5,s6,s7])
 if __name__=='__main__': cli('first_microwave',draw,X.dur)

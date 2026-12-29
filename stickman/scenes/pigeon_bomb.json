@@ -6,12 +6,15 @@
  "gap": 0.16,
  "music": "syrup",
  "lines": [
-  "In World War Two, America tried to steer bombs with pigeons.",
-  "The idea came from a psychologist, B F Skinner. The army thought it was silly. And paid him anyway.",
-  "He trained pigeons to peck at a target on a screen. Peck left, and the bomb goes left.",
+  "America tried to steer bombs with pigeons.",
+  "They pecked a target on a screen. Peck left, and the bomb goes left.",
   "Up to three pigeons per bomb. If they disagreed, they voted.",
-  "In nineteen forty-four, the project was cancelled. Skinner complained, nobody took us seriously.",
-  "Then the navy tried it again, until electronics got good enough.",
   "No pigeon ever flew a mission."
+ ],
+ "shots": [
+  0,
+  2,
+  3,
+  6
  ]
 }

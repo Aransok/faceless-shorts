@@ -6,12 +6,21 @@
  "gap": 0.16,
  "music": "emu",
  "lines": [
-  "The Polish army had a soldier who was a bear. An actual bear.",
-  "His name was Wojtek. Soldiers adopted him as a cub, and he grew. A lot.",
-  "When they sailed to Italy, the ship said, no pets. So they made him a private.",
+  "The Polish army once had a very strange private.",
   "He wrestled with his friends. He saluted. And his favorite drink was beer.",
-  "Soldiers said he even carried boxes of shells in battle. He was promoted to corporal.",
-  "His unit put him on their badge. A bear, carrying a shell.",
+  "Soldiers said he carried boxes of shells in battle. He was promoted to corporal.",
+  "But the ship to Italy had a rule. No pets. Because this private, was a bear.",
+  "His name was Wojtek. Soldiers adopted him as a cub, and he grew. A lot.",
+  "His unit even put him on their badge.",
   "After the war, he retired to a zoo in Scotland."
+ ],
+ "shots": [
+  0,
+  3,
+  4,
+  2,
+  1,
+  5,
+  6
  ]
 }

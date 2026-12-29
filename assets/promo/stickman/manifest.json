@@ -349,7 +349,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "normal"
     },
     "category_id": "27",
     "template": "stickman",
@@ -396,7 +397,7 @@
   },
   {
     "key": "stickman-space-pizza",
-    "title": "The $1,000,000 Pizza Delivery",
+    "title": "Someone Paid $1,000,000 to Deliver One Pizza. Where?",
     "description": "In 2001 a pizza travelled on a Russian rocket to the International Space Station. Pepperoni failed the 60 day test, so it went up with salami.\n\nSources: ABC News, Spaceflight Now, Space.com\n\n#Shorts #history #animation",
     "tags": [
       "pizza in space",
@@ -412,7 +413,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "mystery"
     },
     "category_id": "27",
     "template": "stickman",
@@ -422,37 +424,37 @@
     "lines": [
       [
         0.12,
-        3.225,
-        "Somebody once paid a million dollars, to deliver one pizza."
+        3.32,
+        "Somebody once paid a million dollars for one pizza delivery."
       ],
       [
-        3.385,
-        7.408,
-        "The address? The International Space Station. Four hundred kilometers, straight up."
-      ],
-      [
-        7.568,
-        11.579,
-        "In two thousand and one, Pizza Hut put a small pizza on a Russian rocket."
-      ],
-      [
-        11.739,
-        16.708,
+        3.48,
+        8.449,
         "First, they tested the toppings for sixty days. Pepperoni got moldy. Salami survived."
       ],
       [
-        16.868,
-        20.22,
-        "They added extra seasoning, because food tastes weaker in space."
+        8.609,
+        13.106,
+        "So where was it going? The International Space Station. Four hundred kilometers, straight up."
       ],
       [
-        20.38,
-        23.323,
-        "The cosmonaut heated it up, took a bite, and gave a thumbs up."
+        13.266,
+        16.455,
+        "In two thousand and one, Pizza Hut put it on a Russian rocket."
       ],
       [
-        23.483,
-        24.62,
+        16.615,
+        19.999,
+        "But food tastes weaker in space. So they added extra seasoning."
+      ],
+      [
+        20.159,
+        22.998,
+        "Did it work? The cosmonaut took a bite, and gave a thumbs up."
+      ],
+      [
+        23.158,
+        24.294,
         "No doorbell. No tip."
       ]
     ]
@@ -475,7 +477,8 @@
       "topic": "animal history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "fast"
     },
     "category_id": "27",
     "template": "stickman",
@@ -485,44 +488,29 @@
     "lines": [
       [
         0.12,
-        3.127,
-        "In nineteen seventy, Oregon blew up a whale. On purpose."
-      ],
-      [
-        3.287,
-        7.057,
-        "Eight tons of dead whale on the beach. And the smell got worse every day."
-      ],
-      [
-        7.217,
-        11.531,
-        "Nobody wanted to cut it up. So the highway department brought half a ton of dynamite."
-      ],
-      [
-        11.691,
-        15.03,
-        "The plan was simple. Tiny pieces. And the seagulls eat the rest."
-      ],
-      [
-        15.19,
-        16.093,
+        1.023,
         "Three. Two. One."
       ],
       [
-        16.253,
-        19.654,
+        1.183,
+        4.584,
         "It rained whale. One piece flew a quarter mile, and flattened a car."
       ],
       [
-        19.814,
-        22.363,
+        4.744,
+        8.53,
+        "Why? Nobody wanted to cut it up. So Oregon used half a ton of dynamite."
+      ],
+      [
+        8.69,
+        11.239,
         "Nobody got hurt. And most of the whale was still there."
       ]
     ]
   },
   {
     "key": "stickman-soldier-bear",
-    "title": "The Polish Army Had a Bear. He Got Promoted.",
+    "title": "The Strangest Soldier in the Polish Army",
     "description": "Wojtek the bear was enlisted as a private so he could board a ship to Italy in World War Two. Soldiers said he carried ammunition boxes. He retired to Edinburgh Zoo.\n\nSources: Wikipedia (Wojtek the bear)\n\n#Shorts #history #animation",
     "tags": [
       "wojtek",
@@ -538,7 +526,8 @@
       "topic": "animal history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "mystery"
     },
     "category_id": "27",
     "template": "stickman",
@@ -548,37 +537,37 @@
     "lines": [
       [
         0.12,
-        3.245,
-        "The Polish army had a soldier who was a bear. An actual bear."
+        2.641,
+        "The Polish army once had a very strange private."
       ],
       [
-        3.405,
-        7.566,
-        "His name was Wojtek. Soldiers adopted him as a cub, and he grew. A lot."
-      ],
-      [
-        7.726,
-        11.269,
-        "When they sailed to Italy, the ship said, no pets. So they made him a private."
-      ],
-      [
-        11.429,
-        15.152,
+        2.801,
+        6.524,
         "He wrestled with his friends. He saluted. And his favorite drink was beer."
       ],
       [
-        15.312,
-        19.91,
-        "Soldiers said he even carried boxes of shells in battle. He was promoted to corporal."
+        6.684,
+        11.006,
+        "Soldiers said he carried boxes of shells in battle. He was promoted to corporal."
       ],
       [
-        20.07,
-        22.649,
-        "His unit put him on their badge. A bear, carrying a shell."
+        11.166,
+        14.87,
+        "But the ship to Italy had a rule. No pets. Because this private, was a bear."
       ],
       [
-        22.809,
-        25.25,
+        15.03,
+        19.19,
+        "His name was Wojtek. Soldiers adopted him as a cub, and he grew. A lot."
+      ],
+      [
+        19.35,
+        21.092,
+        "His unit even put him on their badge."
+      ],
+      [
+        21.252,
+        23.692,
         "After the war, he retired to a zoo in Scotland."
       ]
     ]
@@ -601,7 +590,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "fast"
     },
     "category_id": "27",
     "template": "stickman",
@@ -611,38 +601,23 @@
     "lines": [
       [
         0.12,
-        2.911,
-        "People used to rent pineapples. Not to eat. To show off."
+        2.345,
+        "People used to rent pineapples. Not to eat."
       ],
       [
-        3.071,
-        8.178,
-        "In eighteenth century England, one pineapple cost about five thousand pounds in today's money."
+        2.505,
+        5.816,
+        "One pineapple cost about five thousand pounds in today's money."
       ],
       [
-        8.338,
-        12.524,
-        "It's a tropical fruit. In England. You needed a heated glass house, just to grow it."
+        5.976,
+        9.335,
+        "So you'd rent one for the night, carry it around the party, and give it back."
       ],
       [
-        12.684,
-        15.937,
-        "So rich people didn't eat it. They put it on the table, and stared at it."
-      ],
-      [
-        16.097,
-        19.489,
-        "Not rich? Rent one for the night, carry it around the party, and give it back."
-      ],
-      [
-        19.649,
-        22.906,
-        "The same pineapple went from party to party, until it rotted."
-      ],
-      [
-        23.066,
-        24.535,
-        "And everybody was very impressed."
+        9.495,
+        11.678,
+        "It went from party to party, until it rotted."
       ]
     ]
   },
@@ -664,7 +639,8 @@
       "topic": "sport history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "normal"
     },
     "category_id": "27",
     "template": "stickman",
@@ -727,7 +703,8 @@
       "topic": "animal history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "fast"
     },
     "category_id": "27",
     "template": "stickman",
@@ -737,37 +714,22 @@
     "lines": [
       [
         0.12,
-        3.317,
-        "In World War Two, America tried to steer bombs with pigeons."
+        2.213,
+        "America tried to steer bombs with pigeons."
       ],
       [
-        3.477,
-        9.059,
-        "The idea came from a psychologist, B F Skinner. The army thought it was silly. And paid him anyway."
+        2.373,
+        5.648,
+        "They pecked a target on a screen. Peck left, and the bomb goes left."
       ],
       [
-        9.219,
-        13.59,
-        "He trained pigeons to peck at a target on a screen. Peck left, and the bomb goes left."
-      ],
-      [
-        13.75,
-        16.825,
+        5.808,
+        8.883,
         "Up to three pigeons per bomb. If they disagreed, they voted."
       ],
       [
-        16.985,
-        22.224,
-        "In nineteen forty-four, the project was cancelled. Skinner complained, nobody took us seriously."
-      ],
-      [
-        22.384,
-        25.395,
-        "Then the navy tried it again, until electronics got good enough."
-      ],
-      [
-        25.555,
-        26.974,
+        9.043,
+        10.463,
         "No pigeon ever flew a mission."
       ]
     ]
@@ -790,7 +752,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "normal"
     },
     "category_id": "27",
     "template": "stickman",
@@ -837,7 +800,7 @@
   },
   {
     "key": "stickman-first-microwave",
-    "title": "The First Microwave Weighed 340 Kilos and Cost $5,000",
+    "title": "The Melted Candy Bar That Changed Your Kitchen",
     "description": "The story goes that Percy Spencer noticed a candy bar melting in his pocket next to a radar set. The first commercial microwave oven arrived in 1947.\n\nSources: Wikipedia (Percy Spencer)\n\n#Shorts #history #animation",
     "tags": [
       "microwave",
@@ -853,7 +816,8 @@
       "topic": "food history",
       "hook": "absurd claim",
       "ending": "punchline",
-      "narrator": "explorer"
+      "narrator": "explorer",
+      "style": "mystery"
     },
     "category_id": "27",
     "template": "stickman",
@@ -863,37 +827,37 @@
     "lines": [
       [
         0.12,
-        4.846,
-        "The first microwave oven was as tall as a man, and weighed three hundred and forty kilos."
+        2.67,
+        "One melted candy bar changed your kitchen forever."
       ],
       [
-        5.006,
-        11.829,
-        "The story goes, an engineer named Percy Spencer stood next to a radar machine. And his candy bar melted, in his pocket."
+        2.83,
+        9.299,
+        "The story goes, an engineer named Percy Spencer stood next to a radar machine. And the candy in his pocket melted."
       ],
       [
-        11.989,
-        15.092,
+        9.459,
+        12.562,
         "Normal people change their pants. Percy went to get popcorn."
       ],
       [
-        15.252,
-        16.906,
+        12.722,
+        14.376,
         "It popped. So next, he tried an egg."
       ],
       [
-        17.066,
-        19.027,
+        14.536,
+        16.497,
         "The egg exploded, in a coworker's face."
       ],
       [
-        19.187,
-        22.796,
-        "Perfect, they said. Let's put it in kitchens. For five thousand dollars."
+        16.657,
+        21.572,
+        "So what did they build? The first microwave. Tall as a man, and three hundred and forty kilos."
       ],
       [
-        22.956,
-        25.426,
+        21.732,
+        24.202,
         "Today it burns your tongue, and leaves the middle frozen."
       ]
     ]
@@ -902,7 +866,7 @@
     "key": "stickman-sliced-bread-ban",
     "file": "sliced_bread_ban.mp4",
     "publish_at": "2027-01-03T17:00:00+00:00",
-    "title": "America Banned Sliced Bread for 7 Weeks in 1943",
+    "title": "Why Did America Ban Sliced Bread?",
     "description": "In January 1943 the US government banned sliced bread to save wax paper, and families had to saw their own toast. The ban ended on March 8, after officials admitted it saved less than expected. Sources: Smithsonian Magazine, Mental Floss, Today I Found Out, Wikipedia. #Shorts #FoodHistory #History",
     "tags": [
       "sliced bread",
@@ -926,7 +890,8 @@
       "topic": "food",
       "hook": "wild claim",
       "setting": "1940s America",
-      "ending": "punchline"
+      "ending": "punchline",
+      "style": "mystery"
     },
     "category_id": "27",
     "template": "stickman",
@@ -934,37 +899,37 @@
     "lines": [
       [
         0.12,
-        3.619,
-        "Sliced bread was once banned in America. Not bread. Just the slices."
+        3.462,
+        "America once banned sliced bread. And the reason made no sense."
       ],
       [
-        3.779,
-        8.72,
+        3.622,
+        8.564,
         "Nineteen forty-three. Wartime. Sliced bread dries out fast, so it needs thicker wax paper."
       ],
       [
-        8.88,
-        12.381,
+        8.724,
+        12.224,
         "To save paper, the government tells every bakery, stop slicing."
       ],
       [
-        12.541,
-        16.459,
+        12.384,
+        16.303,
         "So families cut it themselves. Big knives. Sleepy mornings. Nervous thumbs."
       ],
       [
-        16.619,
-        20.335,
+        16.463,
+        20.178,
         "One mom wrote to the New York Times. Twenty-two slices, in a hurry!"
       ],
       [
-        20.495,
-        22.902,
-        "And the paper? Bakers already had enough for months."
+        20.338,
+        24.164,
+        "So was the paper really running out? No. Bakers already had enough for months."
       ],
       [
-        23.062,
-        24.73,
+        24.324,
+        25.992,
         "Seven weeks later, the ban was toast."
       ]
     ]
@@ -1000,7 +965,8 @@
       "topic": "food",
       "hook": "wild claim with a number",
       "setting": "navy ships at sea",
-      "ending": "punchline"
+      "ending": "punchline",
+      "style": "normal"
     },
     "category_id": "27",
     "template": "stickman",
