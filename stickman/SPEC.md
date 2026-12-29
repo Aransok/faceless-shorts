@@ -28,7 +28,7 @@ Done when: 3 daily runs in a row upload.
 The engine is proven. A scene written with no human in the loop is not.
 
 `stickman/make.py <topic>` does:
-1. **Script** (Opus 5.6, `claude-opus-5-6`): 6 to 7 lines, 55 to 80 words, 22 to 35 s. First line is the wild claim. Last line loops into the first. Input: `lessons.md`, `config/persona.md`, the last 30 topics.
+1. **Script** (Opus 5.6, `claude-opus-5-6`): 6 to 7 lines, 55 to 80 words, 22 to 35 s. First line is the wild claim. Last line is a finished sentence (owner, 2026-12-29: mid-thought endings feel cut off). Input: `lessons.md`, `config/persona.md`, the last 30 topics.
 2. **Facts**: every number needs a source URL saved in the JSON. No source, no line.
 3. **Voice**: `voice.py`. Fail if the word match is under 80%.
 4. **Scene** (Opus): writes `scenes/<slug>.py` from the word times, `cast.py` and the two samples. One shot or more per line, the stickman talks on screen in every line.

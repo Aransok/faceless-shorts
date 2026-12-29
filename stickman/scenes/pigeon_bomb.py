@@ -29,6 +29,6 @@ def s5(c,t,u,m):
     with at(c,680,1130+8*math.sin(t*2),1.2): blob(c,[(-330,-60),(330,-70),(270,60),(-280,60)],'#7a8594'); box(c,-90,-200,190,140,'#8a94a3',6); c.drawLine(0,-200,0,-320,line(INK,14)); pigeon(c,-200,-60,.7,t) if t<e else (box(c,-260,-190,130,130,'#3b4250',8),circ(c,-195,-125,40,'#8dffb0'))
     waves(c,t+1,1230); me(c,230,1760,1.35,t,m,look=(.8,-.5),rh=(110,-70),hatfn=cap,smile=.3); tag(c,'NAVY: LET ME TRY',300,118,A[5],t,'#ffffff') if t<e else tag(c,'COMPUTER 1 : 0 PIGEON',300,100,e,t,'#FFE14D')
 def s6(c,t,u,m):
-    burst(c,t,'#3f8fd0','#205a96'); box(c,520,1400,420,300,'#ffd23c',8); text(c,'1',730,1590,'big',190,INK); pigeon(c,720,1400,1.7,t,0,hatf=pilot,look=.5); me(c,240,1730,1.4,t,m,look=(.8,-.6),rh=(24,-104),smile=.7); tag(c,'TOP GUN',300,200,w('moment')-.3,t,'#FFE14D')
+    burst(c,t,'#3f8fd0','#205a96'); box(c,520,1400,420,300,'#ffd23c',8); text(c,'1',730,1590,'big',190,INK); pigeon(c,720,1400,1.7,t,0,hatf=pilot,look=.5); me(c,240,1730,1.4,t,m,look=(.8,-.6),rh=(24,-104),smile=.7); tag(c,'TOP GUN',300,200,w('mission',-1)-.1,t,'#FFE14D')
 draw=play(X,[s0,s1,s2,s3,s4,s5,s6])
 if __name__=='__main__': cli('pigeon_bomb',draw,X.dur)

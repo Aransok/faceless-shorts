@@ -66,7 +66,7 @@ def bed(kind,dur):
         for k in range(int(dur/b)+2): put(marimba(mid([81,77,74,69][k%4]-(12 if k*b>12 else 0)),1.4,.16),k*b); put(marimba(mid([81,77,74,69][k%4]-(12 if k*b>12 else 0)),1.4,.06),k*b+.45)
     return o[:int(dur*SR)]
 name=sys.argv[1]; d=OUT/name; v,_=sf.read(d/'voice.wav'); dur=len(v)/SR; m=bed(json.loads((d/'t.json').read_text()).get('music',name),dur)
-rms=lambda x:np.sqrt(np.mean(x**2)); m*=rms(v[np.abs(v)>.01])/rms(m)*10**(-17/20); m*=env(len(m),.02,.12)
+rms=lambda x:np.sqrt(np.mean(x**2)); m*=rms(v[np.abs(v)>.01])/rms(m)*10**(-17/20); m*=env(len(m),.02,.8)
 sf.write(d/'mix.wav',np.stack([v+m]*2,1).astype('float32')*.8,SR)
 ps=sorted(d.glob('v[0-9].mp4')); (d/'l.lst').write_text(''.join(f"file '{p}'\n" for p in ps))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',d/'l.lst','-i',d/'mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',sys.argv[2]],check=True)

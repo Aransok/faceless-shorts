@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import MagicMock
 from pathlib import Path
 
 from pipeline.state import get_video
@@ -8,7 +9,7 @@ from stickman.make import check_meta
 from datetime import datetime, timezone
 
 from stickman.learn import leave_md
-from stickman.publish import QUEUE, body, candidates, due, next_slot, read_fresh, register, status
+from stickman.publish import QUEUE, body, candidates, due, next_slot, read_fresh, register, replaced, status, unschedule
 
 NOW = datetime(2026, 12, 30, 5, tzinfo=timezone.utc)
 
@@ -54,6 +55,23 @@ class PublishTest(unittest.TestCase):
     def test_next_slot_skips_taken_ones(self):
         self.assertEqual(next_slot({"2026-12-30T13:00:00+00:00"}, NOW), "2026-12-30T17:00:00+00:00")
 
+    def test_old_version_comes_off_only_when_the_new_one_is_up(self):
+        q = [{"key": "a2", "replaces": "A"}, {"key": "b2", "replaces": "B"}, {"key": "c2", "replaces": "C", "pull_now": True}]
+        log = [{"video_id": k, "youtube_video_id": y} for k, y in (("a", "A"), ("b", "B"), ("c", "C"), ("a2", "A2"))]
+        self.assertEqual([r["video_id"] for r in replaced(q, log)], ["a", "c"])
+
+    def test_unschedule_leaves_public_videos_alone(self):
+        db = Path(tempfile.mkdtemp()) / "s.db"
+        for k in ("a", "b"):
+            register({"key": k, "title": "t", "description": "d"}, k.upper(), db)
+        yt = MagicMock()
+        yt.videos().list().execute.side_effect = [{"items": [{"status": {"privacyStatus": p}}]} for p in ("private", "public")]
+        log = [{"video_id": k, "youtube_video_id": k.upper()} for k in ("a", "b")]
+        unschedule(yt, list(log), log, db)
+        self.assertEqual([r["video_id"] for r in log], ["b"])
+        self.assertIsNone(get_video("a", db))
+        self.assertNotIn("publishAt", yt.videos().update.call_args.kwargs["body"]["status"])
+
     def test_worst_line_comes_first(self):
         md = leave_md({"k": {"lines": [[.5, "intro"], [.1, "fine"], [.3, "boring"]]}})
         self.assertIn("boring", md[0])
@@ -71,10 +89,11 @@ class PublishTest(unittest.TestCase):
             self.assertLessEqual(len(e["title"]), 100)
 
     def test_meta_needs_two_independent_sources(self):
-        script, timing = {"lines": ["a"] * 6}, {"dur": 26}
+        script, timing = {"lines": ["a."] * 6}, {"dur": 26}
         one = {**META, "sources": ["https://a.com/1", "https://www.a.com/2"]}
         self.assertIn("needs 2 independent sources", check_meta(one, script, timing))
         self.assertEqual(check_meta({**META, "sources": ["https://a.com", "https://b.org"]}, script, timing), [])
+        self.assertIn("last line is not a finished sentence", check_meta(one, {"lines": ["a."] * 5 + ["But yes,"]}, timing))
 
 
 if __name__ == "__main__":

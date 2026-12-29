@@ -101,6 +101,29 @@ def keep_scene(folder: Path, slug: str) -> None:
             shutil.copyfile(src, SCENES / f"{slug}.{ext}")
 
 
+def replaced(queue: list[dict], log: list[dict]) -> list[dict]:
+    """Log rows of old versions that must not go public: the new version is up, or the entry says pull_now."""
+    done = {r["video_id"] for r in log}
+    old = {e["replaces"] for e in queue if e.get("replaces") and (e["key"] in done or e.get("pull_now"))}
+    return [r for r in log if r["youtube_video_id"] in old]
+
+
+def unschedule(youtube, rows: list[dict], log: list[dict], db: Path = DB_PATH) -> None:
+    """Take old versions off the schedule. They stay on YouTube as private videos, nothing is deleted. Public ones are left alone."""
+    for r in rows:
+        vid = r["youtube_video_id"]
+        items = youtube.videos().list(part="status", id=vid).execute().get("items", [])
+        if items and items[0]["status"]["privacyStatus"] != "private":
+            print(f"{vid} is already public, left alone")
+            continue
+        if items:
+            youtube.videos().update(part="status", body={"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}).execute()
+        print(f"unscheduled the old {r['video_id']} ({vid})")
+        log.remove(r)
+        with sqlite3.connect(db) as con:   # a private video with 0 views would teach the learner nonsense
+            con.execute("delete from videos where id = ?", (r["video_id"],))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fresh", type=Path)
@@ -125,7 +148,7 @@ def main() -> int:
     print(f"waiting: {len(waiting)}, uploading now: {len(todo)}, last planned video: {last}")
     if last < (now + timedelta(hours=30)).isoformat():
         print("::warning::The stickman queue ends in less than 30 hours. Make new videos.")
-    if not todo:
+    if not todo and not replaced(queue, log):
         return 0
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
@@ -140,6 +163,8 @@ def main() -> int:
         register(e, youtube_id)
         if e is fresh:
             keep_scene(a.fresh, e["slug"])
+    unschedule(youtube, replaced(queue, log), log)
+    VIDEOS_LOG_PATH.write_text(json.dumps(log, indent=2), encoding="utf-8")
     return 0
 
 

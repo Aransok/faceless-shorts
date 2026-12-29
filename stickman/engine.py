@@ -66,7 +66,7 @@ class T:
         h=[w for w in s.words if sub.lower() in w['w'].lower()]; return h[n]['s']
     def talking(s,t): return any(a<=t<=b for a,b in s.lines)
     def badge(s,c,t,y=575):
-        """Like + Subscribe, on screen only: a hand taps both buttons. No words spoken, so the loop stays intact."""
+        """Like + Subscribe, on screen only: a hand taps both buttons. No words spoken."""
         t0=s.dur*.56; u=t-t0
         if not 0<=u<=2.9: return
         k=back(u/.25) if u<2.6 else 1-(u-2.6)/.3; ink='#1b1420'

@@ -60,6 +60,7 @@ def main(names):
             mouth+=[[round(t+x['start'],3),x['value']] for x in q['mouthCues']]
             lines.append([round(t,3),round(t+dur,3)])
             buf+=[a,np.zeros(int(c['gap']*SR),'float32')]; t+=dur+c['gap']; mouth.append([round(t-c['gap'],3),'X'])
+        buf.append(np.zeros(int(c.get('tail',.75)*SR),'float32'))   # a breath after the last word, so the ending does not feel cut
         a=np.concatenate(buf); sf.write(d/'voice.wav',a,SR)
         json.dump(dict(music=c.get('music',name),dur=len(a)/SR,lines=lines,words=words,mouth=mouth),open(d/'t.json','w'))
         print(name,round(len(a)/SR,2),lines)
