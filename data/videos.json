@@ -3123,5 +3123,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2026-12-30T21:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-cheese-bank-v2",
+    "youtube_video_id": "rplT0yfugto",
+    "uploaded_at": "2026-12-29T10:31:20.458129+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2026-12-29T21:00:00+00:00"
   }
 ]
