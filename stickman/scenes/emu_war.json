@@ -1,0 +1,16 @@
+{
+ "name": "emu",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "lines": [
+  "In nineteen thirty-two, Australia went to war with birds. And lost.",
+  "Twenty thousand emus walked into the farms and ate all the wheat.",
+  "So the army sent soldiers, two machine guns, and ten thousand bullets.",
+  "They opened fire. The emus just split up, and ran.",
+  "So they put a gun on a truck. The emus were faster than the truck.",
+  "Final score, by the army's own count? Ten bullets for every single bird.",
+  "The soldiers went home. The emus are still there. And that's how,"
+ ]
+}

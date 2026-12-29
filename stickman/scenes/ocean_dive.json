@@ -1,0 +1,16 @@
+{
+ "name": "dive",
+ "voice": "bm_george",
+ "speed": 1.08,
+ "pitch": 1.0,
+ "gap": 0.5,
+ "lines": [
+  "You are sinking to the bottom of the ocean. Eleven kilometers, straight down.",
+  "Forty meters. Most divers have to stop here.",
+  "Three hundred and thirty-two. The deepest scuba dive ever. Going down took minutes. Coming back took almost fourteen hours.",
+  "One thousand meters. No more sunlight. From here on, if something glows, it's alive.",
+  "Thirty-eight hundred. Say hello to the Titanic.",
+  "Eight thousand, three hundred. The deepest fish ever filmed. It looks fine.",
+  "And at ten thousand, eight hundred and ninety-eight meters, we found a plastic bag."
+ ]
+}

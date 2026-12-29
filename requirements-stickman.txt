@@ -1,0 +1,6 @@
+skia-python
+sherpa-onnx
+soundfile
+numpy
+edge-tts
+kokoro-onnx

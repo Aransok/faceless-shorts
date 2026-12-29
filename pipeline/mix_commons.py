@@ -46,7 +46,7 @@ def license_ok(lic: str) -> bool:
     return low.startswith(("public domain", "cc0", "pd", "cc by"))
 
 
-def search(query: str, kind: str = "bitmap", n: int = 12, width: int = 1600) -> list[dict]:
+def search(query: str, kind: str = "bitmap", n: int = 12, width: int = 1920) -> list[dict]:
     """kind: "bitmap" (photos) or "video". Returns only usable-license hits."""
     params = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
               "gsrsearch": f"{query} filetype:{kind}", "gsrlimit": n, "prop": "imageinfo",

@@ -24,3 +24,7 @@ output/
 
 # swarm plugin spend ledger (local only)
 .claude/swarm/
+
+# stickman engine: work files and downloaded models
+assets/stickman_work/
+stickman/models/
