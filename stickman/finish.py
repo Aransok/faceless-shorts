@@ -65,7 +65,12 @@ def bed(kind,dur):
         b=1.5
         for k in range(int(dur/b)+2): put(marimba(mid([81,77,74,69][k%4]-(12 if k*b>12 else 0)),1.4,.16),k*b); put(marimba(mid([81,77,74,69][k%4]-(12 if k*b>12 else 0)),1.4,.06),k*b+.45)
     return o[:int(dur*SR)]
-name=sys.argv[1]; d=OUT/name; v,_=sf.read(d/'voice.wav'); dur=len(v)/SR; m=bed(json.loads((d/'t.json').read_text()).get('music',name),dur)
+name=sys.argv[1]; d=OUT/name; v,_=sf.read(d/'voice.wav'); dur=len(v)/SR; T=json.loads((d/'t.json').read_text()); mu=T.get('music',name)
+if isinstance(mu,str): m=bed(mu,dur)
+else:   # long videos: [["syrup",0],["emu",30]] = this tune from this line on
+    m=np.zeros(len(v)); at=[T['lines'][i][0]-.15 if i else 0 for _,i in mu]+[dur]
+    for (kind,_),a,b in zip(mu,at,at[1:]):
+        x=bed(kind,b-a); x*=env(len(x),.05,.5)/np.sqrt(np.mean(x**2)); i=int(a*SR); x=x[:len(m)-i]; m[i:i+len(x)]+=x
 rms=lambda x:np.sqrt(np.mean(x**2)); m*=rms(v[np.abs(v)>.01])/rms(m)*10**(-17/20); m*=env(len(m),.02,.8)
 sf.write(d/'mix.wav',np.stack([v+m]*2,1).astype('float32')*.8,SR)
 ps=sorted(d.glob('v[0-9].mp4')); (d/'l.lst').write_text(''.join(f"file '{p}'\n" for p in ps))

@@ -20,6 +20,7 @@ from pipeline.state import DB_PATH, get_video, init_db, update_video
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "assets" / "promo" / "stickman" / "manifest.json"
+LONG = ROOT / "assets" / "promo" / "stickman_long" / "manifest.json"   # the weekly 16:9 videos, own queue so they never move the Shorts
 SCENES = ROOT / "stickman" / "scenes"
 SLOTS_UTC = (13, 17, 21)   # 15:00, 19:00 and 23:00 in Sofia (winter time)
 HORIZON = timedelta(hours=40)
@@ -89,7 +90,7 @@ def register(e: dict, youtube_id: str, db: Path = DB_PATH) -> None:
         now = datetime.now(timezone.utc).isoformat()
         with sqlite3.connect(db) as con:
             con.execute("insert into videos (id, template, status, topic, created_at, updated_at) values (?,?,?,?,?,?)",
-                        (e["key"], "stickman", "uploaded", e["title"], now, now))
+                        (e["key"], e.get("template", "stickman"), "uploaded", e["title"], now, now))
     update_video(e["key"], db, title=e["title"], description=e["description"], youtube_video_id=youtube_id, renderer="stickman",
                  cta_comment_posted=1, style_json=json.dumps({"traits": e.get("traits") or {}, "lines": e.get("lines")}))
 
@@ -133,6 +134,7 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     log = json.loads(VIDEOS_LOG_PATH.read_text(encoding="utf-8"))
     queue = json.loads(QUEUE.read_text(encoding="utf-8"))
+    long = [{**e, "path": LONG.parent / e["file"]} for e in json.loads(LONG.read_text(encoding="utf-8"))] if LONG.exists() else []
     done = {r["video_id"] for r in log}
     fresh = None
     try:
@@ -142,10 +144,10 @@ def main() -> int:
     if fresh:
         taken = {e.get("publish_at") for e in queue} | {r.get("scheduled_publish_at") for r in log}
         fresh["publish_at"] = next_slot(taken, now) if fresh["privacy"] == "public" else now.isoformat()
-    waiting = candidates(fresh, queue, done)
+    waiting = candidates(fresh, queue, done) + [e for e in long if e["key"] not in done]
     room = MAX_PER_DAY - sum(datetime.fromisoformat(r["uploaded_at"]).date() == now.date() for r in log)
     todo = due(waiting, now)[:max(0, room)]
-    last = max([e["publish_at"] for e in waiting if e.get("publish_at")] + [r.get("scheduled_publish_at") or "" for r in log])
+    last = max([e["publish_at"] for e in waiting if e.get("publish_at") and e not in long] + [r.get("scheduled_publish_at") or "" for r in log])
     print(f"waiting: {len(waiting)}, uploading now: {len(todo)}, last planned video: {last}")
     if last < (now + timedelta(hours=30)).isoformat():
         print("::warning::The stickman queue ends in less than 30 hours. Make new videos.")
@@ -159,9 +161,15 @@ def main() -> int:
         youtube_id = youtube.videos().insert(part="snippet,status", body=body(e), media_body=media).execute(num_retries=3)["id"]
         print(f"uploaded {e['key']} for {e['publish_at']}: https://youtu.be/{youtube_id}")
         log.append({"video_id": e["key"], "youtube_video_id": youtube_id, "uploaded_at": datetime.now(timezone.utc).isoformat(),
-                    "template": "stickman", "approach": None, "renderer": "stickman", "scheduled_publish_at": e["publish_at"]})
+                    "template": e.get("template", "stickman"), "approach": None, "renderer": "stickman", "scheduled_publish_at": e["publish_at"]})
         VIDEOS_LOG_PATH.write_text(json.dumps(log, indent=2), encoding="utf-8")
         register(e, youtube_id)
+        if e.get("thumbnail"):
+            try:
+                youtube.thumbnails().set(videoId=youtube_id, media_body=MediaFileUpload(str(LONG.parent / e["thumbnail"]))).execute()
+                print("thumbnail set")
+            except Exception as exc:   # the video matters more than its thumbnail
+                print(f"::warning::thumbnail failed: {exc}")
         if e is fresh:
             keep_scene(a.fresh, e["slug"])
     unschedule(youtube, replaced(queue, log), log)

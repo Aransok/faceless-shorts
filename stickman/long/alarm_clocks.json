@@ -1,0 +1,97 @@
+{
+ "name": "alarm_clocks",
+ "voice": "am_puck",
+ "speed": 1.1,
+ "pitch": 1.0,
+ "gap": 0.24,
+ "tail": 1.6,
+ "music": [
+  [
+   "syrup",
+   0
+  ],
+  [
+   "cheese",
+   6
+  ],
+  [
+   "tomato",
+   14
+  ],
+  [
+   "syrup",
+   22
+  ],
+  [
+   "emu",
+   30
+  ],
+  [
+   "syrup",
+   38
+  ],
+  [
+   "tomato",
+   54
+  ]
+ ],
+ "lines": [
+  "It's four in the morning, in London. And a woman is shooting peas at your window.",
+  "You pay her to do this. Sixpence a week.",
+  "Because you work in a factory, and you don't own an alarm clock. If you oversleep, you could lose your job.",
+  "For most of history, almost nobody had an alarm clock. So how did anybody get up on time?",
+  "Some people used water. Some used fire. And one man built a clock so stubborn, it only knew one time.",
+  "And at the end, the best question of all. Who woke up the woman with the peas?",
+  "Number one. The philosopher.",
+  "Athens, two thousand four hundred years ago. This is Plato. Yes, that Plato.",
+  "Plato wants to teach at sunrise. His students want to sleep.",
+  "So, the story goes, he built an alarm clock. Out of water.",
+  "All night long, water drips into a jar. Drip. Drip. Drip.",
+  "When the jar is full, the water rushes out all at once, and pushes the air through a tiny pipe.",
+  "And the whole school wakes up, to a giant screaming kettle. Thank you, Plato.",
+  "But most people did not have a philosopher with a water machine. They had something cheaper. And louder.",
+  "Number two. The rooster.",
+  "He is free. He needs no batteries. And nobody has ever slept through him.",
+  "Now, everybody thinks a rooster crows because he sees the sun. Wrong.",
+  "Scientists in Japan kept roosters in a room with no sunrise at all. And they still crowed, right on time.",
+  "They have a clock, inside their body.",
+  "And it gets better. The boss rooster always goes first. The others have to wait for their turn.",
+  "So every morning in the village was basically a very loud office meeting.",
+  "But the rooster has one big problem. You can't set him to half past five. And he does not know what a Sunday is.",
+  "Number three. The dragon that drops things.",
+  "In China, people measured the night with fire. With incense.",
+  "Incense burns slowly, and at a steady speed. So a long line of incense, is a clock.",
+  "And then somebody had a brilliant idea. Put it in a dragon.",
+  "You lay the burning incense along his back. And across it, you hang little metal weights, on threads.",
+  "The fire crawls forward. It reaches a thread. The thread burns. And, clang! The weight falls on a metal plate.",
+  "Some clocks may even have used different smells for different hours. So you wake up, you sniff, and you say, ah. Three o'clock.",
+  "Honestly, that is cooler than my phone.",
+  "Number four. The most stubborn clock in America.",
+  "Seventeen eighty-seven, New Hampshire. A clockmaker named Levi Hutchins has one rule. He gets up at four in the morning.",
+  "Nobody asked him to. He just likes it.",
+  "But sometimes, he sleeps too long. And he hates that.",
+  "So he builds a wooden clock, with a bell inside. And at four in the morning, it rings.",
+  "Can you set it to five? No. To six? No. Is it off on Sundays? No.",
+  "Four. Only four. Forever.",
+  "He never patented it. He never got rich from it. He just wanted to be awake.",
+  "Number five. And now we are back at your window.",
+  "In the eighteen hundreds, factories opened all over Britain. And a factory does not wait for you.",
+  "Alarm clocks existed by then. But they were not cheap, and you could not really trust them.",
+  "So a new job was born. The knocker-up. Yes. That was the real name.",
+  "They walked through the dark streets with a long stick, and tapped on your bedroom window.",
+  "Some used a soft hammer. Some used a rattle. And in East London, Mary Smith used a pea shooter.",
+  "She got up at three in the morning, and blew dried peas at the glass.",
+  "One woman had eighty customers. That is eighty angry people, before breakfast.",
+  "And some of them would not leave, until they saw you at the window. A snooze button, that says no.",
+  "Some knocker-ups were still working in nineteen sixty. Your grandparents could have met one.",
+  "So. Now the question you have been waiting for.",
+  "She wakes up everybody. But who wakes her up?",
+  "People asked that back then, too. There was even a tongue twister about it.",
+  "And here is the best answer I found. William Crompton, from Bolton. Seventy-two years old, and the oldest knocker-up around.",
+  "Alarm clocks were killing his job. He kept going anyway.",
+  "And every morning, at a quarter to four, something had to wake him up.",
+  "It was an alarm clock.",
+  "So tonight, when you set your alarm, be nice to it. It is cheaper than a philosopher. It is quieter than a rooster. And it does not shoot peas.",
+  "What should wake you up tomorrow? The water, the rooster, the dragon, or Mary? Tell me in the comments."
+ ]
+}

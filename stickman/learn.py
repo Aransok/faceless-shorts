@@ -22,7 +22,7 @@ PRIOR_SD = 0.40   # how much a single trait can plausibly move log views
 MIN_N = 8         # fewer videos than this is never reported
 Z = 1.64          # 90% range
 EXPLORE = 0.30    # share of videos that try something untested
-SKIP = ("quiz_longform", "family_game_night", "game_night", "veylorn_story")
+SKIP = ("stickman_long", "quiz_longform", "family_game_night", "game_night", "veylorn_story")
 
 
 def traits_of(row: dict) -> dict[str, str]:

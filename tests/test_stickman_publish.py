@@ -9,7 +9,7 @@ from stickman.make import check_meta
 from datetime import datetime, timezone
 
 from stickman.learn import leave_md
-from stickman.publish import QUEUE, body, candidates, due, next_slot, read_fresh, register, replaced, status, unschedule
+from stickman.publish import LONG, QUEUE, body, candidates, due, next_slot, read_fresh, register, replaced, status, unschedule
 
 NOW = datetime(2026, 12, 30, 5, tzinfo=timezone.utc)
 
@@ -37,6 +37,17 @@ class PublishTest(unittest.TestCase):
 
     def test_no_delivery_is_not_an_error(self):
         self.assertIsNone(read_fresh(Path(tempfile.mkdtemp())))
+
+    def test_long_videos_are_a_template_of_their_own(self):
+        db = Path(tempfile.mkdtemp()) / "s.db"
+        register({"key": "l", "title": "t", "description": "d", "template": "stickman_long"}, "yt", db)
+        self.assertEqual(get_video("l", db)["template"], "stickman_long")
+
+    def test_long_queue_is_complete(self):
+        for e in json.loads(LONG.read_text()):
+            self.assertTrue((LONG.parent / e["thumbnail"]).stat().st_size < 2_000_000)
+            self.assertNotIn("#shorts", (e["title"] + e["description"]).lower())
+            self.assertGreater(datetime.fromisoformat(e["publish_at"]).year, 2025)
 
     def test_registered_video_is_visible_to_the_learner(self):
         db = Path(tempfile.mkdtemp()) / "s.db"

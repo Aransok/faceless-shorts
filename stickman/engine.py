@@ -5,7 +5,7 @@ A scene module defines draw(c, t, i) for one frame and calls cli(name, draw, dur
 import json,math,subprocess,sys,os,bisect
 from pathlib import Path
 import numpy as np, skia
-W,H,FPS=1080,1920,30
+W,H=(1920,1080) if os.environ.get('STICKMAN_WIDE') else (1080,1920); FPS=30   # wide = long videos
 ROOT=Path(__file__).resolve().parent.parent
 FD=str(ROOT/'assets'/'fonts')+'/'
 OUT=Path(os.environ.get('STICKMAN_OUT',ROOT/'assets'/'stickman_work'))
@@ -59,7 +59,7 @@ class T:
         s.cards=[]; cur=[]
         for i,w in enumerate(s.words):
             cur.append(w); L=sum(len(x['w'])+1 for x in cur); nx=s.words[i+1] if i+1<len(s.words) else None
-            if nx is None or nx['line']!=w['line'] or w['w'][-1] in '.,?!:' or L+len(nx['w'])>13: s.cards.append(cur); cur=[]
+            if nx is None or nx['line']!=w['line'] or w['w'][-1] in '.,?!:' or L+len(nx['w'])>(13 if H>W else 30): s.cards.append(cur); cur=[]
     def m(s,t):
         """mouth params at t, blended ~60 ms"""
         o=np.zeros(5)
@@ -82,7 +82,7 @@ class T:
         hx=lerp(lerp(330,-255,smooth(prog(u,.2,.7))),110,smooth(prog(u,.95,1.4)))+260*smooth(prog(u,1.8,2.3)); hy=lerp(190,30,smooth(prog(u,.2,.7)))+170*smooth(prog(u,1.8,2.3)); c.translate(hx,hy); c.rotate(-14)
         hand=path([(-12,0),(12,0),(14,58),(58,68),(62,128),(-34,132),(-54,84),(-14,70)],True,False); c.drawPath(hand,fill('#fff6e6')); c.drawPath(hand,line(ink,10)); c.restore()
     def caption(s,c,t,y=1470,size=104,hi='#FFE14D',base='#ffffff',maxw=900):
-        s.badge(c,t)
+        if H>W: s.badge(c,t)
         for i,k in enumerate(s.cards):
             end=min(k[-1]['e']+.25, s.cards[i+1][0]['s'] if i+1<len(s.cards) else s.dur)
             if k[0]['s']-.03<=t<end:
