@@ -3072,5 +3072,21 @@
     "approach": null,
     "renderer": "mix",
     "scheduled_publish_at": "2026-12-07T02:25:26.401298+00:00"
+  },
+  {
+    "video_id": "stickman-emu-war",
+    "youtube_video_id": "G-vSQo0AmWw",
+    "uploaded_at": "2026-12-29T07:55:37.888045+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman"
+  },
+  {
+    "video_id": "stickman-ocean-dive",
+    "youtube_video_id": "jwREP4Dc77o",
+    "uploaded_at": "2026-12-29T07:55:39.577309+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman"
   }
 ]
