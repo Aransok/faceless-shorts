@@ -3,9 +3,11 @@ name: Stickman Daily
 # The stickman Shorts (since 2026-12-29). Two jobs:
 # publish: uploads the videos due in the next 40 hours as scheduled videos. Runs twice a day, safe to repeat.
 #          Holds the YouTube secrets and never runs generated code.
-# make:    optional. Opus writes and draws a new video on the runner. Only runs when the repo variable
-#          STICKMAN_AUTOMAKE is "on", because it needs a working CLAUDE_CODE_OAUTH_TOKEN (revoked in Dec 2026).
+# check:   decides if a video must be made here. In the morning run that is only when no new scene reached main in the
+#          last 10 hours, so this is the backup for the daily Claude task. Repo variable STICKMAN_AUTOMAKE = "off" stops it.
+# make:    Opus writes and draws a new video on the runner. Needs a working CLAUDE_CODE_OAUTH_TOKEN.
 #          It runs model-written code, so it holds only that token and a read-only checkout.
+# adopt:   saves the scene of an earlier make run to the repo, so it can be edited and queued. Runs nothing of it.
 
 on:
   schedule:
@@ -14,20 +16,54 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "queue = upload what is due, daily = make a new one first, make = make one without uploading, test = render only"
+        description: "queue = upload what is due, daily = make a new one first, make = make one without uploading, test = render only, adopt = save the scene of an earlier make run"
         type: choice
-        options: [daily, queue, make, test]
+        options: [daily, queue, make, test, adopt]
         default: queue
       topic:
         description: "Optional topic for the new video"
+        required: false
+        default: ""
+      run_id:
+        description: "adopt: the run that made the video"
         required: false
         default: ""
 
 permissions: {}
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      make: ${{ steps.c.outputs.make }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 50
+      - id: c
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+          CRON: ${{ github.event.schedule }}
+          SWITCH: ${{ vars.STICKMAN_AUTOMAKE }}
+        run: |
+          make=no
+          case "$MODE" in daily|make|test) make=yes ;; esac
+          if [ "$CRON" = "23 5 * * *" ] && [ "$SWITCH" != off ]; then
+            new=$(git log --since="10 hours ago" --diff-filter=A --name-only --format= -- 'stickman/scenes/*.json')
+            echo "new scenes in the last 10 hours: ${new:-none}"
+            if [ -z "$new" ]; then make=yes; fi
+          fi
+          echo "make here: $make"
+          echo "make=$make" >> "$GITHUB_OUTPUT"
+
   make:
-    if: github.event.inputs.mode == 'daily' || github.event.inputs.mode == 'make' || github.event.inputs.mode == 'test' || (github.event.schedule == '23 5 * * *' && vars.STICKMAN_AUTOMAKE == 'on')
+    needs: check
+    if: needs.check.outputs.make == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     permissions:
@@ -59,7 +95,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           STICKMAN_TOPIC: ${{ github.event.inputs.topic }}
-          STICKMAN_VISIBILITY: ${{ vars.STICKMAN_VISIBILITY }}
+          STICKMAN_VISIBILITY: ${{ vars.STICKMAN_VISIBILITY || 'public' }}
         run: |
           npm install -g @anthropic-ai/claude-code
           python -m stickman.make
@@ -69,10 +105,39 @@ jobs:
           path: out/
           retention-days: 14
 
+  adopt:
+    if: github.event.inputs.mode == 'adopt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: faceless-shorts-state-writer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: video
+          path: fresh/
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          python3 -m stickman.adopt fresh
+          git config user.name "faceless-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stickman/scenes stickman/drafts
+          git diff --cached --quiet && exit 0
+          git commit -m "Stickman: save a scene made on GitHub [skip ci]"
+          git pull --rebase
+          git push
+
   publish:
     needs: make
     # Also when make failed or was skipped. That is the whole point of the queue.
-    if: ${{ !cancelled() && github.event.inputs.mode != 'test' && github.event.inputs.mode != 'make' }}
+    if: ${{ !cancelled() && !contains(fromJSON('["test","make","adopt"]'), github.event.inputs.mode) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

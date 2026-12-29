@@ -47,6 +47,10 @@ class PublishTest(unittest.TestCase):
         q = [{"key": k, "publish_at": t} for k, t in (("late", "2027-01-05T13:00:00+00:00"), ("b", "2026-12-30T17:00:00+00:00"), ("a", "2026-12-30T13:00:00+00:00"))]
         self.assertEqual([e["key"] for e in due(q, NOW)], ["a", "b"])
 
+    def test_fresh_video_is_uploaded_even_when_its_slot_is_far_away(self):
+        far = {**read_fresh(self.folder()), "publish_at": "2027-01-09T13:00:00+00:00"}
+        self.assertEqual(due([far], NOW), [far])
+
     def test_future_video_is_scheduled_and_a_missed_one_goes_public(self):
         s = status({"publish_at": "2026-12-30T13:00:00+00:00"}, NOW)
         self.assertEqual((s["privacyStatus"], s["publishAt"]), ("private", "2026-12-30T13:00:00Z"))

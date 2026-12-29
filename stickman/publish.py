@@ -43,7 +43,7 @@ def read_fresh(folder: Path) -> dict | None:
             "description": re.sub(r"[<>]", "", str(m["description"]))[:4500],
             "tags": [str(t)[:40] for t in m.get("tags", [])][:15],
             "traits": {str(k)[:40]: str(v)[:60] for k, v in (m.get("traits") or {}).items()},
-            "lines": m.get("lines"), "privacy": m.get("privacy", "private"), "slug": slug}
+            "lines": m.get("lines"), "privacy": m.get("privacy", "private"), "slug": slug, "fresh": True}
 
 
 def candidates(fresh: dict | None, queue: list[dict], done: set[str]) -> list[dict]:
@@ -64,7 +64,8 @@ def next_slot(taken: set[str], after: datetime) -> str:
 
 def due(items: list[dict], now: datetime) -> list[dict]:
     """Videos to upload in this run, soonest first."""
-    soon = [e for e in items if e.get("publish_at") and datetime.fromisoformat(e["publish_at"]) <= now + HORIZON]
+    # A fresh video exists only in this run, so it goes up now even when its slot is days away.
+    soon = [e for e in items if e.get("fresh") or (e.get("publish_at") and datetime.fromisoformat(e["publish_at"]) <= now + HORIZON)]
     return sorted(soon, key=lambda e: e["publish_at"])
 
 
