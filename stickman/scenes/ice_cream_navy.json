@@ -1,0 +1,17 @@
+{
+ "name": "ice_cream_navy",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "emu",
+ "lines": [
+  "The US Navy once spent a million dollars on an ice cream ship.",
+  "In nineteen fourteen, it banned alcohol on board. Sailors fell for ice cream instead.",
+  "But small ships had no ice cream machine. Tragic.",
+  "So the Navy borrowed a giant barge. Made of concrete. With no engine.",
+  "Tugboats dragged it around, making ten gallons every seven minutes.",
+  "Rescue a lost pilot? His carrier paid you in ice cream.",
+  "So where is it now? Nobody knows. But yes,"
+ ]
+}
