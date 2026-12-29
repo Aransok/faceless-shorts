@@ -33,7 +33,8 @@ def align(words,h,dur):
         i+=1
     return st, sum(1 for x in n if x in hh)/len(n)
 def main(names):
-    if os.environ.get('TTS_BACKEND')!='edge_tts':
+    takes=os.environ.get('STICKMAN_TAKES')   # folder with one ready recording per line (0.wav, 1.wav ...) from the voice-lab workflow
+    if not takes and os.environ.get('TTS_BACKEND')!='edge_tts':
         from kokoro_onnx import Kokoro
         K=Kokoro(str(M/'kokoro-v1.0.onnx'),str(M/'voices-v1.0.bin'))
     def say(l,c,d):
@@ -46,7 +47,9 @@ def main(names):
         c=json.loads(Path(f).read_text()); name=c['name']; d=OUT/name; d.mkdir(parents=True,exist_ok=True)
         t=.12; buf=[np.zeros(int(t*SR),'float32')]; words=[];lines=[];mouth=[]
         for i,l in enumerate(c['lines']):
-            a,sr=say(l,c,d)
+            if takes:
+                a,sr=sf.read(Path(takes)/f'{i}.wav',dtype='float32'); a=a*min(.085/np.sqrt(np.mean(a[np.abs(a)>.01]**2)),.95/np.abs(a).max())   # every line equally loud
+            else: a,sr=say(l,c,d)
             nz=np.where(np.abs(a)>.01)[0]; a=a[max(0,nz[0]-int(.03*sr)):nz[-1]+int(.08*sr)]
             r=d/f'{i}.wav'; sf.write(r,a,sr)
             f=f"aresample={SR}" if c['pitch']==1 else f"asetrate={int(sr*c['pitch'])},aresample={SR},atempo={1/c['pitch']**.75:.4f}"
