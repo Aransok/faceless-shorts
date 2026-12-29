@@ -4,19 +4,99 @@
     "file": "emu.mp4",
     "title": "20,000 Emus vs the Australian Army (The Emus Won)",
     "description": "In 1932 Australia sent soldiers with two machine guns and 10,000 rounds to stop about 20,000 emus eating the wheat. By the army's own count it took ten bullets per bird, and the emus are still there.\n\nSources: National Geographic, Australian Geographic, Wikipedia (Emu War)\n\n#Shorts #history #animation",
-    "tags": ["emu war", "great emu war", "australia history", "funny history", "weird history", "stickman animation", "animated history", "facts"],
+    "tags": [
+      "emu war",
+      "great emu war",
+      "australia history",
+      "funny history",
+      "weird history",
+      "stickman animation",
+      "animated history",
+      "facts"
+    ],
     "category_id": "27",
     "template": "stickman",
-    "renderer": "stickman"
+    "renderer": "stickman",
+    "traits": {
+      "topic": "animal history",
+      "hook": "absurd claim",
+      "setting": "outback",
+      "ending": "loop"
+    }
   },
   {
     "key": "stickman-ocean-dive",
     "file": "dive.mp4",
     "title": "What You Pass on the Way Down to 10,898 Meters",
     "description": "One long fall to the bottom of the ocean: the 40 m limit, the 332 m scuba record, the last sunlight, the Titanic, the deepest fish ever filmed, and the plastic bag waiting in the Mariana Trench.\n\nSources: Guinness World Records, JAMSTEC Deep-sea Debris Database\n\n#Shorts #ocean #animation",
-    "tags": ["mariana trench", "how deep is the ocean", "deep sea", "ocean facts", "titanic depth", "deepest fish", "stickman animation", "facts"],
+    "tags": [
+      "mariana trench",
+      "how deep is the ocean",
+      "deep sea",
+      "ocean facts",
+      "titanic depth",
+      "deepest fish",
+      "stickman animation",
+      "facts"
+    ],
     "category_id": "27",
     "template": "stickman",
-    "renderer": "stickman"
+    "renderer": "stickman",
+    "traits": {
+      "topic": "ocean",
+      "hook": "journey",
+      "setting": "ocean",
+      "ending": "twist"
+    }
+  },
+  {
+    "key": "stickman-syrup-heist",
+    "file": "syrup.mp4",
+    "title": "Thieves Stole 3,000 Tonnes of Canada's Emergency Maple Syrup",
+    "description": "Canada really has a strategic reserve of maple syrup. In 2011 and 2012 a crew drained nearly 3,000 tonnes of it, worth about 18 million Canadian dollars, and put the barrels back full of water.\n\nSources: Bloomberg Businessweek, The Canadian Encyclopedia, Wikipedia\n\n#Shorts #food #history",
+    "tags": [
+      "maple syrup heist",
+      "canada",
+      "food history",
+      "weird history",
+      "true crime funny",
+      "strategic reserve",
+      "stickman animation",
+      "food facts"
+    ],
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "setting": "warehouse",
+      "ending": "loop"
+    }
+  },
+  {
+    "key": "stickman-cheese-bank",
+    "file": "cheese.mp4",
+    "title": "This Bank Vault Holds 500,000 Wheels of Cheese",
+    "description": "Since 1953 the Italian bank Credito Emiliano has accepted Parmesan as security for loans. It looks after the wheels while they age and sells them if the loan is not paid.\n\nSources: Harvard Business School, Library of Congress blog, CTV News\n\n#Shorts #food #money",
+    "tags": [
+      "parmesan",
+      "cheese bank",
+      "italy",
+      "credito emiliano",
+      "food facts",
+      "money facts",
+      "weird facts",
+      "stickman animation"
+    ],
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "traits": {
+      "topic": "food history",
+      "hook": "absurd claim",
+      "setting": "bank",
+      "ending": "loop"
+    }
   }
 ]

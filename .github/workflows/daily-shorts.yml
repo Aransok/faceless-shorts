@@ -13,17 +13,8 @@ name: Daily Shorts
 # REQUIRE_REVIEW=true in .env for the interactive review queue.
 
 on:
-  schedule:
-    # :07 past the hour, not :00 -- GitHub's own docs warn that scheduled
-    # workflows are most likely to be delayed "at the start of every
-    # hour" since that's when the global queue is busiest across every
-    # repo on GitHub. Confirmed for real: this cron sat 7+ minutes past
-    # its nominal 14:00 UTC fire time with zero run, on a brand-new repo
-    # with no other explanation (Actions enabled, workflow registered
-    # well before the slot, YAML valid). Off-the-hour minutes queue
-    # behind far less contention.
-    # Moved from 14:07 to 15:48 (2026-11-02) so the run lands after the owner's Claude session limit resets.
-    - cron: "48 15 * * *"
+  # Schedule OFF since 2026-12-29: the owner wants the daily videos to be the stickman ones
+  # (stickman-daily.yml). This one still runs by hand. The old cron was "48 15 * * *".
   workflow_dispatch:
     inputs:
       count:

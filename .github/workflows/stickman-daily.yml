@@ -1,0 +1,117 @@
+name: Stickman Daily
+
+# The daily Short since 2026-12-29 (owner: "i want the daily runs to be those stickmans").
+# make:    Opus writes and draws a new video. It runs code a model wrote, so it holds only the Claude token
+#          and a read-only checkout. It may fail: the publish job then takes a ready video from the queue.
+# publish: uploads one video. Holds the YouTube secrets and never runs generated code.
+# Videos Opus makes alone upload as PRIVATE until the repo variable STICKMAN_VISIBILITY is set to "public".
+
+on:
+  schedule:
+    # GitHub starts these hours late on this repo, so 17:23 lands in the US evening window. No time guard on
+    # purpose: the old one cancelled whole days when a run slipped past midnight UTC (2026-12-29).
+    - cron: "23 17 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily = make + publish, queue = publish a ready video, test = render only, no upload"
+        type: choice
+        options: [daily, queue, test]
+        default: daily
+      topic:
+        description: "Optional topic for the new video"
+        required: false
+        default: ""
+
+permissions: {}
+
+jobs:
+  make:
+    if: github.event.inputs.mode != 'queue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Cache voice models
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: stickman/models
+          key: stickman-models-${{ hashFiles('stickman/get_models.sh') }}
+      - name: Install
+        run: |
+          sudo apt-get update || true
+          sudo apt-get install -y ffmpeg libegl1 libgl1 fontconfig unzip
+          pip install -r requirements-stickman.txt Pillow
+          bash stickman/get_models.sh
+      - name: Test render (no Claude, no upload)
+        if: github.event.inputs.mode == 'test'
+        run: python -m stickman.make --rebuild syrup_heist
+      - name: Make today's video
+        if: github.event.inputs.mode != 'test'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          STICKMAN_TOPIC: ${{ github.event.inputs.topic }}
+          STICKMAN_VISIBILITY: ${{ vars.STICKMAN_VISIBILITY }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          python -m stickman.make
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: video
+          path: out/
+          retention-days: 14
+
+  publish:
+    needs: make
+    # Also when make failed or was skipped. That is the whole point of the queue.
+    if: ${{ !cancelled() && github.event.inputs.mode != 'test' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: faceless-shorts-state-writer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Get today's video
+        if: needs.make.result == 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: video
+          path: fresh/
+      - name: Publish
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m stickman.publish --fresh fresh
+      - name: Update lessons
+        run: python -m stickman.learn || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "faceless-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state.db data/videos.json stickman/scenes stickman/lessons.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Stickman daily: publish and lessons [skip ci]"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase || git rebase --abort
+          done
+          exit 1

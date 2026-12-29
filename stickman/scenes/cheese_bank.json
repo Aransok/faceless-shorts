@@ -1,0 +1,17 @@
+{
+ "name": "cheese",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "cheese",
+ "lines": [
+  "This bank vault is not full of gold. It's full of cheese.",
+  "Five hundred thousand wheels of real Parmesan, stacked to the ceiling.",
+  "In Italy, if a cheese maker needs cash, he can hand this bank his cheese.",
+  "The bank gives him a loan, and babysits the cheese while it gets old.",
+  "Here's the genius part. Old Parmesan is worth more than young Parmesan.",
+  "So if he can't pay, the bank just sells the cheese. They've done this since nineteen fifty-three.",
+  "Your savings get dusty. Theirs get delicious. And that's why,"
+ ]
+}

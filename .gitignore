@@ -28,3 +28,5 @@ output/
 # stickman engine: work files and downloaded models
 assets/stickman_work/
 stickman/models/
+out/
+fresh/

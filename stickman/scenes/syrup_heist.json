@@ -1,0 +1,17 @@
+{
+ "name": "syrup",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "syrup",
+ "lines": [
+  "Canada keeps an emergency stash of maple syrup. And somebody robbed it.",
+  "The stash is real. Blue barrels, stacked to the ceiling. One barrel was worth thirteen times more than oil.",
+  "So a crew of thieves drove the barrels away, drained them, and brought them back full of water.",
+  "They did this for months. Nobody noticed.",
+  "Then an inspector climbed the stack, and almost fell. His barrel was empty.",
+  "Gone. Nearly three thousand tonnes. Eighteen million dollars. Of pancake sauce.",
+  "The crew got caught. And to this day,"
+ ]
+}

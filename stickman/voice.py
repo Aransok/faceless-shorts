@@ -61,6 +61,6 @@ def main(names):
             lines.append([round(t,3),round(t+dur,3)])
             buf+=[a,np.zeros(int(c['gap']*SR),'float32')]; t+=dur+c['gap']; mouth.append([round(t-c['gap'],3),'X'])
         a=np.concatenate(buf); sf.write(d/'voice.wav',a,SR)
-        json.dump(dict(dur=len(a)/SR,lines=lines,words=words,mouth=mouth),open(d/'t.json','w'))
+        json.dump(dict(music=c.get('music',name),dur=len(a)/SR,lines=lines,words=words,mouth=mouth),open(d/'t.json','w'))
         print(name,round(len(a)/SR,2),lines)
 if __name__=='__main__': main(sys.argv[1:])

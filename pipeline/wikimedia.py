@@ -76,7 +76,7 @@ def search_commons_image(subject: str) -> dict | None:
                 "gsrlimit": 5,
                 "prop": "imageinfo",
                 "iiprop": "url|extmetadata|mime",
-                "iiurlwidth": 1080,
+                "iiurlwidth": 1280,
             },
             timeout=15,
         )

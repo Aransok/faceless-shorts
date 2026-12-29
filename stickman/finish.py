@@ -31,6 +31,19 @@ def bed(kind,dur):
             mel=[69,None,72,71,69,None,64,None,65,None,69,65,64,None,68,71][k%16]
             if mel: put(marimba(mid(mel),.6,.4),k*b)
             put(shaker(.08,.05),k*b+b/2)
+    if kind=='syrup':    # sneaky heist tiptoe
+        b=60/118; roots=[45,45,50,40]
+        for k in range(int(dur/b)+4):
+            r=roots[(k//4)%4]; put(pluck(mid(r+[0,3,6,7][k%4]),.6,.35,.75),k*b)
+            if k%2: put(marimba(mid(r+[24,27,30,31][k%4]),.35,.28),k*b+b/2)
+            if k%8 in(6,7): put(marimba(mid(r+36-(k%8==7)),.4,.25),k*b)
+            put(shaker(.05,.05),k*b+b/2)
+    if kind=='cheese':   # little Italian waltz
+        b=60/152; ch=[(48,64,67,72),(43,65,67,71),(43,62,65,71),(48,64,67,76)]
+        for k in range(int(dur/b)+4):
+            c=ch[(k//6)%4]; put(bass(mid(c[0]),b*1.2,.5),k*b) if k%3==0 else [put(pluck(mid(x),.3,.6,.2),k*b) for x in c[1:]]
+            mel=[76,None,74,72,None,71,74,None,72,71,None,67,71,None,74,77,None,76,79,None,76,72,None,None][k%24]
+            if mel: [put(pluck(mid(mel),.35,.8,.26*q),k*b+o) for q,o in((1,0),(.6,b/3),(.5,b*2/3))]
     if kind=='tomato':   # bouncy kitchen swing
         b=60/132; ch=[(48,64,67,70),(53,63,69,72),(48,64,67,70),(55,65,71,74)]
         for k in range(int(dur/b)+4):
@@ -52,7 +65,7 @@ def bed(kind,dur):
         b=1.5
         for k in range(int(dur/b)+2): put(marimba(mid([81,77,74,69][k%4]-(12 if k*b>12 else 0)),1.4,.16),k*b); put(marimba(mid([81,77,74,69][k%4]-(12 if k*b>12 else 0)),1.4,.06),k*b+.45)
     return o[:int(dur*SR)]
-name=sys.argv[1]; d=OUT/name; v,_=sf.read(d/'voice.wav'); dur=len(v)/SR; m=bed(name,dur)
+name=sys.argv[1]; d=OUT/name; v,_=sf.read(d/'voice.wav'); dur=len(v)/SR; m=bed(json.loads((d/'t.json').read_text()).get('music',name),dur)
 rms=lambda x:np.sqrt(np.mean(x**2)); m*=rms(v[np.abs(v)>.01])/rms(m)*10**(-17/20); m*=env(len(m),.02,.12)
 sf.write(d/'mix.wav',np.stack([v+m]*2,1).astype('float32')*.8,SR)
 ps=sorted(d.glob('v[0-9].mp4')); (d/'l.lst').write_text(''.join(f"file '{p}'\n" for p in ps))

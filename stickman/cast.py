@@ -12,7 +12,7 @@ def hat(c,s=1,col1='#8a6a3c'):
     c.drawPath(path([(-112,0),(-60,-14),(0,-18),(60,-14),(112,-34),(120,-8),(70,16),(0,22),(-80,18)],True,True),fill(col1)); c.drawPath(path([(-112,0),(-60,-14),(0,-18),(60,-14),(112,-34),(120,-8),(70,16),(0,22),(-80,18)],True,True),line(INK,8))
     b=path([(-62,2),(-66,-70),(-30,-96),(0,-80),(32,-98),(66,-68),(60,2)],True,True); c.drawPath(b,fill(col1)); c.drawPath(b,line(INK,8))
     c.drawLine(-56,-14,56,-14,line('#3d2a16',15)); c.restore()
-def guy(c,x,y,s=1.,t=0,m=None,look=(0,0),lh=(-95,60),rh=(95,60),lf=(-38,0),rf=(38,0),hip=150,lean=0,mood=0,blink=True,hatc='#8a6a3c',hats=1,seed=0,shirt='#c8b273',tilt=0,sq=1,smile=.25,flip=1,gun=None):
+def guy(c,x,y,s=1.,t=0,m=None,look=(0,0),lh=(-95,60),rh=(95,60),lf=(-38,0),rf=(38,0),hip=150,lean=0,mood=0,blink=True,hatc='#8a6a3c',hats=1,seed=0,shirt='#c8b273',tilt=0,sq=1,smile=.25,flip=1,gun=None,hatfn=None,mask=False):
     """x,y = ground between the feet. hands relative to shoulders. mood -1 angry .. +1 worried"""
     c.save(); c.translate(x,y); c.scale(s*flip,s); c.rotate(lean)
     b=lambda k:boil(t,seed+k,1.8); hy=-hip; sh=hy-120*sq
@@ -28,6 +28,7 @@ def guy(c,x,y,s=1.,t=0,m=None,look=(0,0),lh=(-95,60),rh=(95,60),lf=(-38,0),rf=(3
     c.translate(0,sh+6); c.rotate(tilt); R=92; c.translate(0,-R*.92); c.save(); c.scale(1/sq**.4,sq)
     hd=path([(R*math.cos(k*math.pi/6)*(1.02+b(k)*.006),R*math.sin(k*math.pi/6)*(1+b(k+20)*.006)) for k in range(12)],True,True); c.scale(1.03,1.03)
     c.drawPath(hd,fill(SKIN)); c.save(); c.clipPath(hd,skia.ClipOp.kIntersect,True); c.drawCircle(30,45,100,fill('#f3d9b8',.55)); c.drawCircle(-14,-18,92,fill(SKIN)); c.restore(); c.drawPath(hd,line(INK,10))
+    if mask: c.save(); c.clipPath(hd,skia.ClipOp.kIntersect,True); c.drawRect(skia.Rect.MakeXYWH(-110,-52,220,76),fill('#221c2c')); c.restore(); c.drawPath(hd,line(INK,10))
     lx,ly=look; bl=blink and (t+.9+seed*.37)%2.9<.11
     for e in(-1,1):
         ex=e*31+lx*13; ey=-14+ly*8
@@ -37,7 +38,7 @@ def guy(c,x,y,s=1.,t=0,m=None,look=(0,0),lh=(-95,60),rh=(95,60),lf=(-38,0),rf=(3
         by=ey-42-(8 if m is not None and m[1]>.5 else 0); c.drawLine(ex-20,by-e*mood*11,ex+20,by+e*mood*11,line(INK,10))
     if m is None: m=np.array(MS['X'])
     mouth(c,lx*12,40,74,m,smile,7,INK); c.restore()
-    if hats: c.translate(0,-R*.72*sq); c.rotate(-4); hat(c,hats*.98,hatc)
+    if hats: c.translate(0,-R*.72*sq); c.rotate(-4); (hatfn or hat)(c,hats*.98,hatc)
     c.restore()
 def emu(c,x,y,s=1.,ph=0.,run=1.,flip=1,neck=0.,look=0.,hats=0,t=0,lid=.35,beak=0.,dark=0,bob=1,seed=0,det=True):
     """x,y ground under body. faces right"""
@@ -96,3 +97,51 @@ def lewis(c,x,y):
     c.drawLine(x-40,y,x+190,y,line(INK,34)); c.drawLine(x-30,y,x+180,y,line('#6b7280',18)); c.drawCircle(x+40,y-24,34,fill('#4b5563')); c.drawCircle(x+40,y-24,34,line(INK,8)); c.drawLine(x+120,y,x+90,y+95,line(INK,10)); c.drawLine(x+120,y,x+160,y+95,line(INK,10))
 def flash(c,x,y,s,k):
     c.save(); c.translate(x,y); c.rotate(k*37); p=path([((s if j%2==0 else s*.42)*math.cos(j*math.pi/7),(s if j%2==0 else s*.42)*math.sin(j*math.pi/7)) for j in range(14)],True); c.drawPath(p,fill('#ffd21f')); c.drawPath(p,line(INK,7)); c.drawCircle(0,0,s*.36,fill('#ffffff')); c.restore()
+
+# ---- food story props
+def toque(c,s=1,co='#d6303a'):
+    c.save(); c.scale(s,s); p=path([(-84,14),(-78,-46),(-34,-84),(34,-84),(78,-46),(84,14)],True,True); c.drawPath(p,fill(co)); c.drawPath(p,line(INK,8)); r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-88,-14,176,38),18,18); c.drawRRect(r,fill('#fff6e6')); c.drawRRect(r,line(INK,8)); c.drawCircle(0,-88,24,fill('#fff6e6')); c.drawCircle(0,-88,24,line(INK,8)); c.restore()
+def beanie(c,s=1,co='#2a2433'): toque(c,s,co)
+def chefhat(c,s=1,co='#ffffff'):
+    c.save(); c.scale(s,s)
+    for x,y,r in((-44,-66,40),(44,-66,40),(0,-86,48)): c.drawCircle(x,y,r,fill('#ffffff')); c.drawCircle(x,y,r,line(INK,8))
+    c.drawRect(skia.Rect.MakeXYWH(-56,-66,112,72),fill('#ffffff')); c.drawPath(path([(-62,-46),(-58,12),(58,12),(62,-46)],sm=False),line(INK,8)); c.restore()
+def tophat(c,s=1,co='#2a2433'):
+    c.save(); c.scale(s,s); r=skia.Rect.MakeXYWH(-58,-118,116,122); c.drawRect(r,fill(co)); c.drawRect(r,line(INK,8)); c.drawRect(skia.Rect.MakeXYWH(-56,-30,112,22),fill('#c9a227')); r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-98,-8,196,24),10,10); c.drawRRect(r,fill(co)); c.drawRRect(r,line(INK,8)); c.restore()
+def barrel(c,x,y,s=1.,leaf=True,co='#6fb7e6',level=None,juice='#c8761a',rot=0):
+    """x,y = bottom centre. level 0..1 shows the inside"""
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s); B=path([(-70,0),(-80,-60),(-80,-140),(-70,-200),(70,-200),(80,-140),(80,-60),(70,0)],True); c.drawPath(B,skia.Paint(Shader=grad(0,0,[mix(co,'#ffffff',.35),co,mix(co,'#10203a',.35)],[0,.45,1],-80,80),AntiAlias=True))
+    if level is not None:
+        r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-52,-182,104,164),14,14); c.drawRRect(r,fill('#0f1a2a')); c.save(); c.clipRRect(r,skia.ClipOp.kIntersect,True); c.drawRect(skia.Rect.MakeXYWH(-60,-18-164*level,120,200),fill(juice)); c.drawRect(skia.Rect.MakeXYWH(-60,-18-164*level,120,9),fill('#ffffff',.45)); c.restore(); c.drawRRect(r,line(INK,7))
+    for yy in(-66,-134):
+        c.drawLine(-82,yy,82,yy,line(INK,6,.55))
+    c.drawPath(B,line(INK,9))
+    if leaf and level is None:
+        c.save(); c.translate(0,-100); q=[(0,-34),(8,-18),(20,-24),(17,-4),(32,-8),(28,4),(34,10),(14,22),(4,20),(4,34),(-4,34),(-4,20),(-14,22),(-34,10),(-28,4),(-32,-8),(-17,-4),(-20,-24),(-8,-18)]; c.drawPath(path(q,True),fill('#e2392f')); c.restore()
+    c.restore()
+def cheese(c,x,y,s=1.,age=.3,face=None,t=0,edge=True):
+    """a wheel seen from the side, x,y = bottom centre. age darkens the rind"""
+    co=mix('#ffe08a','#c98a2e',age); c.save(); c.translate(x,y); c.scale(s,s); r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-120,-110,240,110),26,26); c.drawRRect(r,skia.Paint(Shader=grad(-110,0,[mix(co,'#ffffff',.25),mix(co,'#7a4a12',.25)]),AntiAlias=True))
+    if edge:
+        for k in range(9): c.drawLine(-100+k*25,-30,-94+k*25,-18,line('#8a5a1c',4,.5))
+    c.drawRRect(r,line(INK,9))
+    if edge: o=skia.Rect.MakeXYWH(-119,-142,238,66); c.drawOval(o,fill(mix(co,'#ffffff',.45))); c.drawOval(o,line(INK,9)); c.translate(0,14); c.scale(.92,.92)
+    if face is not None:
+        for e in(-1,1): c.drawCircle(e*34,-66,15,fill('#ffffff')); c.drawCircle(e*34,-66,15,line(INK,5)); c.drawCircle(e*34+3,-64,7,fill(INK))
+        mouth(c,0,-36,44,np.array(MS[face]),.9,5,INK)
+    c.restore()
+def shelfwall(c,t,cam=0,rows=11,cols=9,age=.4,w=230,h=128,y0=60):
+    """endless cheese shelves"""
+    c.drawRect(skia.Rect.MakeLTRB(-300,-300,W+300,H+300),fill('#3a2417'))
+    for r in range(rows):
+        y=y0+r*h
+        for k in range(-2,cols): x=(k*w-(cam*(1+.0*r))%w)+(w/2); cheese(c,x,y+h-18,.80,age=age+.25*math.sin(k*3.1+r*1.7),edge=False)
+        c.drawRect(skia.Rect.MakeXYWH(-300,y+h-20,W+600,16),fill('#8a5a34')); c.drawRect(skia.Rect.MakeXYWH(-300,y+h-20,W+600,16),line(INK,5))
+def floor(c,y,a='#8d6a4c',b='#5a3d2a'): c.drawRect(skia.Rect.MakeLTRB(-300,y,W+300,H+300),skia.Paint(Shader=grad(y,H,[a,b]))); c.drawLine(-300,y,W+300,y,line(INK,9))
+def cash(c,x,y,s=1,rot=0):
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s); r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-62,-32,124,64),8,8); c.drawRRect(r,fill('#8fd19a')); c.drawRRect(r,line(INK,7)); c.drawCircle(0,0,20,fill('#d9f5dd')); text(c,'\u20ac',0,14,'bold',38,'#2c6b3a'); c.restore()
+def cam(c,z,x=540,y=960,r=0): c.translate(540,960); c.scale(z,z); c.rotate(r); c.translate(-x,-y)
+def shot_at(L,t):
+    """index of the line on screen at t"""
+    for i in range(len(L)):
+        if t<(L[i+1][0]-.08 if i+1<len(L) else 1e9): return i
