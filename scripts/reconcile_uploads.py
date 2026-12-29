@@ -118,7 +118,7 @@ def main() -> None:
         # review (2026-09-27): every public video with its views.
         print("CATALOG\tid\tpublished\tviews\tprivacy\ttracked\ttitle")
         for v in sorted(channel, key=lambda v: v["uploaded_at"]):
-            print(f"CATALOG\t{v['id']}\t{v['uploaded_at'][:10]}\t{v['views']}\t{v['privacy']}\t"
+            print(f"CATALOG\t{v['id']}\t{v['uploaded_at'][:10]}\t{v['views']}\t{v['privacy']}{' until ' + v['publish_at'] if v.get('publish_at') else ''}\t"
                   f"{'yes' if v['id'] in tracked else 'no'}\t{v['title']}")
         return
     untracked = find_untracked(channel, tracked, since)
