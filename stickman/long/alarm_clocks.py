@@ -2,6 +2,7 @@
 import sys
 from stickman.long.wide import *
 from stickman.engine import render
+assert W==1920,'run with STICKMAN_WIDE=1'
 X=T('alarm_clocks'); w=X.word; L=X.raw
 def W_(i,sub,n=0):
     """time of a word inside line i"""

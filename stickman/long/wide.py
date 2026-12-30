@@ -1,7 +1,6 @@
 """Sets and props for the long 16:9 videos (1920x1080). Run with STICKMAN_WIDE=1. Ground is at y 830, people stand near y 975."""
 from stickman.kit import *
-assert W == 1920, 'run with STICKMAN_WIDE=1'
-G=830
+G=830 if W==1920 else 1400   # Shorts may borrow the people and props. The wide sets need STICKMAN_WIDE=1
 def T_(c,s,y,size,t0,t,co='#ffffff',bg=None,x=960,rot=-2): tag(c,s,max(y,size*1.12+16),size,t0,t,co,bg,x,rot)
 def host(c,x,t,m,s=1.12,y=985,**k): me(c,x,y,s,t,m,**k)
 def wcam(c,z,x=960,y=540,r=0): c.translate(960,540); c.scale(z,z); c.rotate(r); c.translate(-x,-y)

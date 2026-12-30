@@ -1,0 +1,18 @@
+{
+ "name": "pea_lady",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "syrup",
+ "lines": [
+  "This woman shoots peas at your window. And you pay her for it.",
+  "It's four in the morning, in old London. And an alarm clock costs too much.",
+  "Oversleep, and you could lose your job. So you hire Mary Smith.",
+  "She walks up, loads a dried pea, and fires.",
+  "And she won't leave, until she sees you out of bed. No snooze.",
+  "But wait. Now she has to get up, even earlier than you.",
+  "So who wakes up, the people who wake up everybody else?",
+  "The answer is in our full video. The link is right below."
+ ]
+}

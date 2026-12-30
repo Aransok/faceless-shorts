@@ -1,5 +1,79 @@
 [
   {
+    "key": "stickman-pea-lady",
+    "file": "pea_lady.mp4",
+    "publish_at": "2026-12-30T15:00:00+00:00",
+    "title": "She Shoots Peas at Your Window at 4 AM (You Pay Her)",
+    "description": "Before alarm clocks were cheap, people in Britain paid a knocker-up to wake them. Mary Smith of East London did it with a pea shooter. Full story: How Did People Wake Up Before Alarm Clocks? on our channel.\n\nSources: JSTOR Daily, Mental Floss, BBC\n\n#Shorts #history #animation",
+    "tags": [
+      "knocker up",
+      "mary smith",
+      "pea shooter",
+      "alarm clock",
+      "history",
+      "weird jobs",
+      "old london",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "JSTOR Daily",
+      "Mental Floss",
+      "BBC"
+    ],
+    "traits": {
+      "topic": "everyday history",
+      "group": "everyday",
+      "hook": "strange claim",
+      "kind": "teaser for a long video"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        2.925,
+        "This woman shoots peas at your window. And you pay her for it."
+      ],
+      [
+        3.085,
+        6.982,
+        "It's four in the morning, in old London. And an alarm clock costs too much."
+      ],
+      [
+        7.142,
+        10.188,
+        "Oversleep, and you could lose your job. So you hire Mary Smith."
+      ],
+      [
+        10.348,
+        12.397,
+        "She walks up, loads a dried pea, and fires."
+      ],
+      [
+        12.557,
+        15.523,
+        "And she won't leave, until she sees you out of bed. No snooze."
+      ],
+      [
+        15.683,
+        18.138,
+        "But wait. Now she has to get up, even earlier than you."
+      ],
+      [
+        18.298,
+        20.985,
+        "So who wakes up, the people who wake up everybody else?"
+      ],
+      [
+        21.145,
+        24.048,
+        "The answer is in our full video. The link is right below."
+      ]
+    ]
+  },
+  {
     "key": "stickman-emu-war",
     "file": "emu.mp4",
     "title": "20,000 Emus vs the Australian Army (The Emus Won)",

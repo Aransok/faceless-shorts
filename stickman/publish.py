@@ -24,7 +24,7 @@ LONG = ROOT / "assets" / "promo" / "stickman_long" / "manifest.json"   # the wee
 SCENES = ROOT / "stickman" / "scenes"
 SLOTS_UTC = (13, 17, 21)   # 15:00, 19:00 and 23:00 in Sofia (winter time)
 HORIZON = timedelta(hours=40)
-MAX_PER_DAY = 7            # YouTube refused uploads past about 8 a day on 2026-09-22
+MAX_PER_DAY = 8            # YouTube refused uploads past about 8 a day on 2026-09-22
 SLUG = re.compile(r"[a-z][a-z0-9_]{2,40}")
 
 
