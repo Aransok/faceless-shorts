@@ -1088,5 +1088,77 @@
         "You're eating an explosion. With butter."
       ]
     ]
+  },
+  {
+    "key": "stickman-kitchen-gas",
+    "file": "kitchen_gas.mp4",
+    "publish_at": "2027-01-04T13:00:00+00:00",
+    "title": "Something in Your Kitchen Fires Gas at Your Eyes",
+    "description": "It sits quietly in the kitchen until you cut it, and then its chemicals mix into a gas that floats to your eyes. The tears are your body washing it out. Sources: Library of Congress, Royal Society of Chemistry, Discover Magazine. #Shorts #food #science",
+    "tags": [
+      "food facts",
+      "food science",
+      "kitchen science",
+      "why do we cry",
+      "tears",
+      "chemistry",
+      "everyday science",
+      "cooking",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+      "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article",
+      "https://www.discovermagazine.com/why-do-onions-make-us-cry-3138"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "hidden attacker",
+      "setting": "kitchen",
+      "ending": "joke",
+      "style": "mystery",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        2.273,
+        "Something in your kitchen fires gas at your eyes."
+      ],
+      [
+        2.433,
+        5.187,
+        "It has no hands, no brain, and absolutely no mercy."
+      ],
+      [
+        5.347,
+        8.752,
+        "It just sits there, quietly, next to the potatoes. Until you cut it."
+      ],
+      [
+        8.912,
+        11.686,
+        "The attacker? An onion. But why would a vegetable attack you?"
+      ],
+      [
+        11.846,
+        15.377,
+        "Cutting it mixes two chemicals. They make a gas that floats to your eyes."
+      ],
+      [
+        15.537,
+        17.815,
+        "It stings. So your eyes panic, and cry it away."
+      ],
+      [
+        17.975,
+        21.927,
+        "Scientists think it's a weapon against hungry animals. We put it on burgers."
+      ]
+    ]
   }
 ]

@@ -1,0 +1,17 @@
+{
+ "name": "kitchen_gas",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "cheese",
+ "lines": [
+  "Something in your kitchen fires gas at your eyes.",
+  "It has no hands, no brain, and absolutely no mercy.",
+  "It just sits there, quietly, next to the potatoes. Until you cut it.",
+  "The attacker? An onion. But why would a vegetable attack you?",
+  "Cutting it mixes two chemicals. They make a gas that floats to your eyes.",
+  "It stings. So your eyes panic, and cry it away.",
+  "Scientists think it's a weapon against hungry animals. We put it on burgers."
+ ]
+}
