@@ -50,6 +50,15 @@ class LinksTest(unittest.TestCase):
         self.assertEqual([b["id"] for b in changed], ["L"])
         self.assertEqual(changed[0]["snippet"]["title"], "L")
 
+    def test_a_new_playlist_that_is_not_ready_is_tried_again(self):
+        from googleapiclient.errors import HttpError
+        yt = MagicMock()
+        yt.playlistItems().list().execute.return_value = {"items": []}
+        yt.playlistItems().insert().execute.side_effect = [HttpError(MagicMock(status=409), b""), {}]
+        self.assertTrue(links.add(yt, "PL", "v", wait=0))
+        yt.playlistItems().insert().execute.side_effect = HttpError(MagicMock(status=409), b"")
+        self.assertFalse(links.add(yt, "PL", "v", wait=0))
+
 
 if __name__ == "__main__":
     unittest.main()

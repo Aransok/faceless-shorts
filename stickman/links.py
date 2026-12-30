@@ -8,6 +8,7 @@ The clickable "Related video" on a Short is not in YouTube's API. The scheduled 
 from __future__ import annotations
 
 import json
+import time
 
 PLAYLISTS = {
     "stickman_long": ("Weird History of Everyday Things", "How people did everyday things before we had the easy way. One question per video, told by a stickman."),
@@ -44,6 +45,24 @@ def pages(request, call):
         request = call.list_next(request, got)
 
 
+def add(youtube, playlist: str, vid: str, wait: float = 10) -> bool:
+    """YouTube answers 409 for a while after a playlist was made or changed."""
+    from googleapiclient.errors import HttpError
+    for attempt in range(4):
+        try:
+            youtube.playlistItems().insert(part="snippet", body={"snippet": {
+                "playlistId": playlist, "position": 0, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+            return True
+        except HttpError as exc:
+            if exc.resp.status != 409:
+                raise
+            now = youtube.playlistItems().list(part="contentDetails", playlistId=playlist, videoId=vid).execute().get("items", [])
+            if now:
+                return True
+            time.sleep(wait)
+    return False
+
+
 def main() -> None:
     from googleapiclient.discovery import build
 
@@ -73,9 +92,8 @@ def main() -> None:
         lists[template] = mine[title]
         for vid in reversed(videos):   # oldest first, newest ends up on top
             if vid not in inside:
-                youtube.playlistItems().insert(part="snippet", body={"snippet": {
-                    "playlistId": mine[title], "position": 0, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
-                print(f"{vid} added to {title}")
+                ok = add(youtube, mine[title], vid)
+                print(f"{vid} added to {title}" if ok else f"::warning::{vid} not in {title} yet, the next run tries again")
     long = [(v["id"], v["snippet"]["title"]) for v in public if kind[v["id"]] == "stickman_long"]
     if "stickman" not in lists:
         return
