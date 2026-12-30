@@ -32,6 +32,13 @@ class LongTest(unittest.TestCase):
         self.assertGreater(score(1, 110, 1), score(1, 180, 1))
         self.assertGreater(score(1, 110, 1), score(.7, 110, 1))
 
+    def test_teaser_must_send_people_to_the_long_video(self):
+        from stickman.long.teaser import problems as check, slot as day_after
+        m, v = {"title": "t", "description": "d"}, {"voice": "am_puck", "pitch": 1.0, "speed": 1.12}
+        self.assertEqual(check(m, {**v, "lines": ["a.", "The answer is in our full video. The link is right below."]}, 25), [])
+        self.assertEqual(len(check(m, {**v, "lines": ["a.", "And then,"]}, 50)), 2)
+        self.assertEqual(day_after("2027-01-06T18:30:00+00:00"), "2027-01-07T15:00:00+00:00")
+
 
 if __name__ == "__main__":
     unittest.main()

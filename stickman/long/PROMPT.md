@@ -30,3 +30,9 @@ DRAWING: always with `STICKMAN_WIDE=1`
 CHECK YOURSELF
 - Two stills per line (`python -m stickman.long.<slug> still 1.2 3.4 ...`), put them on sheets of about 30 and look at every sheet. Fix cut off titles, hidden faces, floating things, jokes that come too early. At least 2 rounds. Look at the thumbnail too.
 - Then `python -m stickman.long.enqueue` (renders about 8 minutes, picks Wednesday 18:30 UTC). Never weaken a check.
+
+TEASER SHORT, after the long video is queued
+- Our Shorts get the views, so one Short sells every long video. Example: `stickman/scenes/pea_lady.py` and `.json`. Make `stickman/scenes/<new slug>.json` and `.py` in the normal vertical size (without `STICKMAN_WIDE`), with the normal Shorts voice (`speed` 1.12, `gap` 0.16, no recording needed).
+- 7 or 8 lines, 20 to 28 seconds. Line 1 is the strangest picture of the long video. Tell that one little story completely, so the Short is good by itself. Then ask the big question. Last two sentences: "The answer is in our full video. The link is right below." Never promise something the long video does not answer.
+- People and props can be imported from `stickman/long/wide.py`. The wide sets (`wstreet`, `wroom`, `night`) are for 16:9 only, use the sets in `kit.py`. Check the stills like for the long video.
+- `out/teaser.json`: `slug`, `title`, `description` (2 sentences, the title of the long video, "Sources: ...", 3 hashtags with #Shorts), `tags`, `sources`, `traits` {topic, group}. Then `python -m stickman.long.teaser <long slug>`. It goes public the day after the long video.
