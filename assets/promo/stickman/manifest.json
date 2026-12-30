@@ -1160,5 +1160,67 @@
         "Scientists think it's a weapon against hungry animals. We put it on burgers."
       ]
     ]
+  },
+  {
+    "key": "stickman-pepper-alarm",
+    "file": "pepper_alarm.mp4",
+    "publish_at": "2027-01-04T17:00:00+00:00",
+    "title": "Nothing About a Hot Pepper Is Actually Hot",
+    "description": "A chemical in hot peppers, capsaicin, sets off the same sensors in your mouth that react to real heat, so your brain thinks it is burning. For the plant it keeps away animals that would crush its seeds. Sources: The Conversation, Scientific American, Audubon. #Shorts #spicy #food",
+    "tags": [
+      "hot peppers",
+      "spicy food",
+      "capsaicin",
+      "why peppers burn",
+      "food facts",
+      "food science",
+      "chili",
+      "brain facts",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://theconversation.com/why-some-like-it-hot-the-science-of-spiciness-192291",
+      "https://www.scientificamerican.com/blog/a-blog-around-the-clock/hot-peppers-why-are-they-hot/",
+      "https://www.audubon.org/magazine/hot-take-seems-birds-can-taste-spice-after-all"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "mouth on fire",
+      "setting": "kitchen and brain",
+      "ending": "joke",
+      "style": "fast",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        1.417,
+        "Fire! Your mouth is on fire!"
+      ],
+      [
+        1.577,
+        3.295,
+        "Except, it isn't. Nothing here is hot."
+      ],
+      [
+        3.455,
+        6.409,
+        "The pepper just pressed your heat alarm. And your brain believed it."
+      ],
+      [
+        6.569,
+        9.111,
+        "It's a trick, to stop animals from chewing its seeds."
+      ],
+      [
+        9.271,
+        10.432,
+        "And you came back for more."
+      ]
+    ]
   }
 ]
