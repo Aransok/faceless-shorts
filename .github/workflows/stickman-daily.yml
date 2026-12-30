@@ -1,7 +1,7 @@
 name: Stickman Daily
 
 # The stickman Shorts (since 2026-12-29). Two jobs:
-# publish: uploads the videos due in the next 40 hours as scheduled videos. Runs twice a day, safe to repeat.
+# publish: uploads the videos due in the next 40 hours as scheduled videos. Runs on every change of a queue and on a timer, safe to repeat.
 #          Holds the YouTube secrets and never runs generated code.
 # check:   decides if a video must be made here. In the morning run that is only when no new scene reached main in the
 #          last 10 hours, so this is the backup for the daily Claude task. Repo variable STICKMAN_AUTOMAKE = "off" stops it.
@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: "23 5 * * *"
     - cron: "23 15 * * *"
+    - cron: "41 9 * * *"    # spare runs: GitHub skipped the 05:23 one on 2026-12-30
+    - cron: "37 20 * * *"
+  push:                     # a new video in a queue uploads right away, without waiting for the timer
+    branches: [main]
+    paths: ["assets/promo/stickman/manifest.json", "assets/promo/stickman_long/manifest.json"]
   workflow_dispatch:
     inputs:
       mode:
