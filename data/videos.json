@@ -3168,5 +3168,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2026-12-31T21:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-pea-lady",
+    "youtube_video_id": "wppuHFIfM_Q",
+    "uploaded_at": "2026-12-30T08:52:54.327373+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2026-12-30T15:00:00+00:00"
   }
 ]
