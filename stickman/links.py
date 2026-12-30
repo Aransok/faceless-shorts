@@ -46,7 +46,7 @@ def pages(request, call):
 
 
 def add(youtube, playlist: str, vid: str, wait: float = 10) -> bool:
-    """YouTube answers 409 for a while after a playlist was made or changed."""
+    """YouTube answers 404 or 409 for a while after a playlist was made or changed."""
     from googleapiclient.errors import HttpError
     for attempt in range(4):
         try:
@@ -54,11 +54,8 @@ def add(youtube, playlist: str, vid: str, wait: float = 10) -> bool:
                 "playlistId": playlist, "position": 0, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
             return True
         except HttpError as exc:
-            if exc.resp.status != 409:
+            if exc.resp.status not in (404, 409):
                 raise
-            now = youtube.playlistItems().list(part="contentDetails", playlistId=playlist, videoId=vid).execute().get("items", [])
-            if now:
-                return True
             time.sleep(wait)
     return False
 
