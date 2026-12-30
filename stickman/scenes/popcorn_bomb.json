@@ -1,0 +1,15 @@
+{
+ "name": "popcorn_bomb",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "tomato",
+ "lines": [
+  "Boom. This corn just exploded.",
+  "There was water trapped inside. Heat made it steam, and steam wants out.",
+  "At a hundred and eighty degrees, the shell gives up.",
+  "The soft inside bursts out, and hardens in mid explosion.",
+  "You're eating an explosion. With butter."
+ ]
+}

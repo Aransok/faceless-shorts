@@ -1026,5 +1026,67 @@
         "So where is it now? Nobody knows."
       ]
     ]
+  },
+  {
+    "key": "stickman-popcorn-bomb",
+    "file": "popcorn_bomb.mp4",
+    "publish_at": "2027-01-03T21:00:00+00:00",
+    "title": "Your Popcorn Explodes at 180\u00b0C",
+    "description": "Every popcorn kernel has a little water locked inside, and heat turns it into steam that wants out. At about 180 degrees Celsius (356 Fahrenheit) the shell cracks and the soft starch bursts out and hardens. Sources: Scientific American, Society for Science, Phys.org (AFP). #Shorts #popcorn #food",
+    "tags": [
+      "popcorn",
+      "why popcorn pops",
+      "food facts",
+      "food science",
+      "corn",
+      "how popcorn works",
+      "kitchen science",
+      "snacks",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://www.scientificamerican.com/article/explore-the-pop-in-popcorn",
+      "https://student.societyforscience.org/blog/eureka-lab/how-popcorn-got-its-pop",
+      "https://phys.org/news/2015-02-physics-food-secrets-popcorn.pdf"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "explosion first",
+      "setting": "kitchen and cinema",
+      "ending": "joke",
+      "style": "fast",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        1.72,
+        "Boom. This corn just exploded."
+      ],
+      [
+        1.88,
+        5.211,
+        "There was water trapped inside. Heat made it steam, and steam wants out."
+      ],
+      [
+        5.371,
+        7.591,
+        "At a hundred and eighty degrees, the shell gives up."
+      ],
+      [
+        7.751,
+        10.887,
+        "The soft inside bursts out, and hardens in mid explosion."
+      ],
+      [
+        11.047,
+        12.774,
+        "You're eating an explosion. With butter."
+      ]
+    ]
   }
 ]
