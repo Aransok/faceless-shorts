@@ -1425,5 +1425,79 @@
         "So grab a mirror, turn off the lights, and chew up a storm."
       ]
     ]
+  },
+  {
+    "key": "stickman-pineapple-bites",
+    "file": "pineapple_bites.mp4",
+    "publish_at": "2027-01-05T17:00:00+00:00",
+    "title": "When You Eat a Pineapple, It Eats You Back",
+    "description": "Fresh pineapple contains bromelain, a mix of enzymes that breaks down protein, which is why it softens meat, ruins gelatin and probably makes your mouth tingle. Heat switches the enzymes off, and your mouth replaces the damaged cells quickly. Sources: Live Science, McGill Office for Science and Society, SBS Food, Inverse. #Shorts #pineapple #food",
+    "tags": [
+      "pineapple",
+      "bromelain",
+      "why pineapple hurts your mouth",
+      "food facts",
+      "food science",
+      "enzymes",
+      "gelatin",
+      "fruit facts",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://www.livescience.com/why-pineapple-makes-mouth-tingle",
+      "https://www.mcgill.ca/oss/node/9520",
+      "https://www.sbs.com.au/food/article/why-your-mouth-burns-when-you-eat-pineapple/3okxwxj7b",
+      "https://www.inverse.com/mind-body/why-does-eating-pineapple-cause-pain-science",
+      "https://www.todayifoundout.com/index.php/2016/04/cant-put-pineapple-jello/"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "pineapple eats you back",
+      "setting": "kitchen, mouth and grill",
+      "ending": "human wins",
+      "style": "normal",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        1.991,
+        "When you eat a pineapple, it eats you back."
+      ],
+      [
+        2.151,
+        6.366,
+        "Fresh pineapple is full of tiny scissors, called enzymes. They cut up protein."
+      ],
+      [
+        6.526,
+        9.66,
+        "Meat is protein. So cooks use pineapple to soften a steak."
+      ],
+      [
+        9.82,
+        13.685,
+        "But your mouth has protein too. That tingle may be the pineapple, tasting you."
+      ],
+      [
+        13.845,
+        17.555,
+        "Fresh pineapple in gelatin? It never sets. The pineapple cuts it up."
+      ],
+      [
+        17.715,
+        20.225,
+        "Its weak spot is heat. Grill it, and the scissors stop."
+      ],
+      [
+        20.385,
+        22.917,
+        "And your mouth repairs itself fast. So you still win."
+      ]
+    ]
   }
 ]

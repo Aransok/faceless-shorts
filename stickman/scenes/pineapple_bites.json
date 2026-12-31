@@ -1,0 +1,17 @@
+{
+ "name": "pineapple_bites",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "syrup",
+ "lines": [
+  "When you eat a pineapple, it eats you back.",
+  "Fresh pineapple is full of tiny scissors, called enzymes. They cut up protein.",
+  "Meat is protein. So cooks use pineapple to soften a steak.",
+  "But your mouth has protein too. That tingle may be the pineapple, tasting you.",
+  "Fresh pineapple in gelatin? It never sets. The pineapple cuts it up.",
+  "Its weak spot is heat. Grill it, and the scissors stop.",
+  "And your mouth repairs itself fast. So you still win."
+ ]
+}
