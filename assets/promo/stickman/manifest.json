@@ -1369,5 +1369,61 @@
         "So who's the only berry in this smoothie? The banana."
       ]
     ]
+  },
+  {
+    "key": "stickman-candy-lightning",
+    "file": "candy_lightning.mp4",
+    "publish_at": "2027-01-05T13:00:00+00:00",
+    "title": "This Candy Makes Lightning in Your Mouth",
+    "description": "When you crunch a wintergreen candy in the dark, the breaking sugar crystals make tiny sparks, much like small lightning bolts. The wintergreen flavor soaks up their ultraviolet light and gives it back as a blue glow, an effect called triboluminescence. Sources: Scienceline, WebExhibits Causes of Color. #Shorts #candy #science",
+    "tags": [
+      "candy",
+      "wintergreen",
+      "triboluminescence",
+      "food science",
+      "lightning",
+      "glow in the dark",
+      "candy facts",
+      "physics",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://scienceline.org/2008/05/ask-locke-lifesavers/",
+      "https://www.webexhibits.org/causesofcolor/4AB.html"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "lightning in your mouth",
+      "setting": "mouth, candy and bathroom mirror",
+      "ending": "try it yourself",
+      "style": "fast",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        1.689,
+        "Crunch! Lightning, inside your mouth!"
+      ],
+      [
+        1.849,
+        6.624,
+        "It's just a wintergreen candy. But when the sugar cracks, electricity jumps across the gap."
+      ],
+      [
+        6.784,
+        10.104,
+        "That's a tiny lightning bolt. And the wintergreen makes it glow blue."
+      ],
+      [
+        10.264,
+        12.932,
+        "So grab a mirror, turn off the lights, and chew up a storm."
+      ]
+    ]
   }
 ]

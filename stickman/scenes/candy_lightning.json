@@ -1,0 +1,14 @@
+{
+ "name": "candy_lightning",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "emu",
+ "lines": [
+  "Crunch! Lightning, inside your mouth!",
+  "It's just a wintergreen candy. But when the sugar cracks, electricity jumps across the gap.",
+  "That's a tiny lightning bolt. And the wintergreen makes it glow blue.",
+  "So grab a mirror, turn off the lights, and chew up a storm."
+ ]
+}
