@@ -1296,5 +1296,78 @@
         "And you came back for more."
       ]
     ]
+  },
+  {
+    "key": "stickman-banana-berry",
+    "file": "banana_berry.mp4",
+    "publish_at": "2027-01-04T21:00:00+00:00",
+    "title": "A Banana Is a Berry. A Strawberry Is Not.",
+    "description": "In botany a berry grows from a single ovary of one flower and keeps its seeds inside, so bananas, tomatoes and watermelons count and strawberries do not. The dots on a strawberry are tiny fruits called achenes, and the red part grows from the base of the flower. Sources: Live Science, Colorado State University (LSOP), Science Notes. #Shorts #food #strawberry",
+    "tags": [
+      "banana",
+      "strawberry",
+      "berries",
+      "is a banana a berry",
+      "food facts",
+      "fruit facts",
+      "botany",
+      "food science",
+      "watermelon",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://www.livescience.com/57477-why-are-bananas-considered-berries.html",
+      "https://www.lsop.colostate.edu/?p=4277",
+      "https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "banana is a berry",
+      "setting": "fruit line up and flower",
+      "ending": "banana crowned",
+      "style": "normal",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        2.225,
+        "A banana is a berry. A strawberry is not."
+      ],
+      [
+        2.385,
+        6.379,
+        "To scientists, a berry grows from one ovary, and hides its seeds inside."
+      ],
+      [
+        6.539,
+        9.711,
+        "Banana? Berry. Tomato? Berry. Even a watermelon is a berry."
+      ],
+      [
+        9.871,
+        13.624,
+        "Now look at a strawberry. Its seeds are outside. And they're not even seeds."
+      ],
+      [
+        13.784,
+        16.443,
+        "Every dot is a whole fruit, with its own seed inside."
+      ],
+      [
+        16.603,
+        19.286,
+        "The red part is just the swollen bottom of the flower."
+      ],
+      [
+        19.446,
+        21.97,
+        "So who's the only berry in this smoothie? The banana."
+      ]
+    ]
   }
 ]

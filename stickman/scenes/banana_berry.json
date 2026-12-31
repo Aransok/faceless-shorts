@@ -1,0 +1,17 @@
+{
+ "name": "banana_berry",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "tomato",
+ "lines": [
+  "A banana is a berry. A strawberry is not.",
+  "To scientists, a berry grows from one ovary, and hides its seeds inside.",
+  "Banana? Berry. Tomato? Berry. Even a watermelon is a berry.",
+  "Now look at a strawberry. Its seeds are outside. And they're not even seeds.",
+  "Every dot is a whole fruit, with its own seed inside.",
+  "The red part is just the swollen bottom of the flower.",
+  "So who's the only berry in this smoothie? The banana."
+ ]
+}
