@@ -3195,5 +3195,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2027-01-01T17:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-worst-marathon",
+    "youtube_video_id": "20wzGjbSynU",
+    "uploaded_at": "2026-12-31T13:16:51.203532+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2027-01-01T21:00:00+00:00"
   }
 ]
