@@ -2,11 +2,41 @@
  "stickman-ocean-dive": {
   "style": null,
   "group": "story",
-  "hours": 58,
-  "views": 4,
-  "stayed": 25,
-  "seconds": 42,
-  "percent": 112.5,
-  "likes": 0
+  "hours": 62,
+  "views": 217,
+  "stayed": 45,
+  "seconds": 30,
+  "percent": 81.4,
+  "likes": 1
+ },
+ "stickman-emu-war": {
+  "style": null,
+  "group": "story",
+  "hours": 62,
+  "views": 760,
+  "stayed": 40,
+  "seconds": 16,
+  "percent": 67.8,
+  "likes": 5
+ },
+ "stickman-syrup-heist": {
+  "style": null,
+  "group": "story",
+  "hours": 61,
+  "views": 557,
+  "stayed": 42,
+  "seconds": 16,
+  "percent": 60.2,
+  "likes": 5
+ },
+ "stickman-cheese-bank-v2": {
+  "style": null,
+  "group": "story",
+  "hours": 48,
+  "views": 278,
+  "stayed": 40,
+  "seconds": 17,
+  "percent": 64.1,
+  "likes": 8
  }
 }

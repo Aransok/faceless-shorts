@@ -3204,5 +3204,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2027-01-01T21:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-pigeon-bomb",
+    "youtube_video_id": "ZErQROMUAtc",
+    "uploaded_at": "2026-12-31T21:29:00.297530+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2027-01-02T13:00:00+00:00"
   }
 ]
