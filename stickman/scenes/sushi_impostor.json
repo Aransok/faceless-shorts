@@ -1,0 +1,17 @@
+{
+ "name": "sushi_impostor",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "cheese",
+ "lines": [
+  "There is an impostor on your sushi plate.",
+  "It isn't the salmon. It isn't the rice. But it burns your nose.",
+  "It wears green dye, so nobody asks questions.",
+  "Your wasabi is usually horseradish in a costume. But why fake it?",
+  "Real wasabi is a diva. It wants running mountain water, for years.",
+  "Then you grate it, and the kick starts fading in fifteen minutes.",
+  "So the real one is rare and expensive. The impostor just shows up for work."
+ ]
+}

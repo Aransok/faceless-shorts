@@ -1499,5 +1499,77 @@
         "And your mouth repairs itself fast. So you still win."
       ]
     ]
+  },
+  {
+    "key": "stickman-sushi-impostor",
+    "file": "sushi_impostor.mp4",
+    "publish_at": "2027-01-05T21:00:00+00:00",
+    "title": "There Is an Impostor on Your Sushi Plate",
+    "description": "The green paste next to most sushi is usually horseradish and mustard with green coloring, because real wasabi is hard to grow, expensive, and starts losing its kick about 15 minutes after grating. So the copy took over the job. Sources: HowStuffWorks, Mental Floss, Daily Meal. #Shorts #sushi #food",
+    "tags": [
+      "sushi",
+      "sushi facts",
+      "food facts",
+      "japanese food",
+      "food science",
+      "fake food",
+      "horseradish",
+      "everyday mysteries",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://recipes.howstuffworks.com/food-facts/green-stuff-sushi-restaurant-is-not-really-wasabi.htm",
+      "https://www.mentalfloss.com/food/what-exactly-wasabi",
+      "https://www.thedailymeal.com/1273191/only-have-15-minutes-enjoy-real-wasabi"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "hidden impostor",
+      "setting": "sushi bar",
+      "ending": "punchline",
+      "style": "mystery",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        1.867,
+        "There is an impostor on your sushi plate."
+      ],
+      [
+        2.027,
+        4.986,
+        "It isn't the salmon. It isn't the rice. But it burns your nose."
+      ],
+      [
+        5.146,
+        7.586,
+        "It wears green dye, so nobody asks questions."
+      ],
+      [
+        7.746,
+        11.359,
+        "Your wasabi is usually horseradish in a costume. But why fake it?"
+      ],
+      [
+        11.519,
+        15.253,
+        "Real wasabi is a diva. It wants running mountain water, for years."
+      ],
+      [
+        15.413,
+        18.263,
+        "Then you grate it, and the kick starts fading in fifteen minutes."
+      ],
+      [
+        18.423,
+        22.572,
+        "So the real one is rare and expensive. The impostor just shows up for work."
+      ]
+    ]
   }
 ]
