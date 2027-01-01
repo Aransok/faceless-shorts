@@ -1,0 +1,17 @@
+{
+ "name": "vanilla_trick",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "syrup",
+ "lines": [
+  "Your vanilla ice cream needs a trick from a twelve year old.",
+  "Vanilla comes from an orchid. Its flower opens for about one day.",
+  "In Mexico, bees did the job. Everywhere else, the plants made no beans.",
+  "Then, in eighteen forty-one, an enslaved boy named Edmond Albius picked up a tiny stick.",
+  "He lifted one flap, pressed with his thumb, and the beans grew.",
+  "Nearly all vanilla is still pollinated by hand, his way.",
+  "So nothing about vanilla is plain."
+ ]
+}

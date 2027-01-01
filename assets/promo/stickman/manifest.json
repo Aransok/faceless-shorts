@@ -1571,5 +1571,80 @@
         "So the real one is rare and expensive. The impostor just shows up for work."
       ]
     ]
+  },
+  {
+    "key": "stickman-vanilla-trick",
+    "file": "vanilla_trick.mp4",
+    "publish_at": "2027-01-06T13:00:00+00:00",
+    "title": "Your Vanilla Ice Cream Needs a 12 Year Old's Trick",
+    "description": "In 1841, Edmond Albius, an enslaved 12 year old on the island of R\u00e9union, worked out how to pollinate vanilla orchids with a tiny stick and his thumb. Nearly all vanilla is still pollinated by hand that way today. Sources: National Geographic, The Linnean Society, Europeana, Wikipedia. #Shorts #vanilla #food",
+    "tags": [
+      "vanilla",
+      "vanilla ice cream",
+      "edmond albius",
+      "food facts",
+      "food history",
+      "orchid",
+      "where vanilla comes from",
+      "ice cream",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/science/article/the-little-boy-who-shouldve-vanished-but-didnt",
+      "https://www.linnean.org/news/2019/10/16/edmond-albius",
+      "https://www.europeana.eu/stories/edmond-albius",
+      "https://en.wikipedia.org/wiki/Edmond_Albius",
+      "https://en.wikipedia.org/wiki/Vanilla",
+      "https://iowaagliteracy.wordpress.com/2020/08/18/this-spice-is-a-collaborator/"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "whole claim first",
+      "setting": "vanilla farm",
+      "ending": "punchline",
+      "style": "normal",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        2.87,
+        "Your vanilla ice cream needs a trick from a twelve year old."
+      ],
+      [
+        3.03,
+        6.445,
+        "Vanilla comes from an orchid. Its flower opens for about one day."
+      ],
+      [
+        6.605,
+        10.464,
+        "In Mexico, bees did the job. Everywhere else, the plants made no beans."
+      ],
+      [
+        10.624,
+        15.661,
+        "Then, in eighteen forty-one, an enslaved boy named Edmond Albius picked up a tiny stick."
+      ],
+      [
+        15.821,
+        18.747,
+        "He lifted one flap, pressed with his thumb, and the beans grew."
+      ],
+      [
+        18.907,
+        21.819,
+        "Nearly all vanilla is still pollinated by hand, his way."
+      ],
+      [
+        21.979,
+        23.542,
+        "So nothing about vanilla is plain."
+      ]
+    ]
   }
 ]
