@@ -3222,5 +3222,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2027-01-02T17:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-first-microwave",
+    "youtube_video_id": "RwV26lL9Sr4",
+    "uploaded_at": "2027-01-01T13:47:56.999310+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2027-01-02T21:00:00+00:00"
   }
 ]
