@@ -3231,5 +3231,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2027-01-02T21:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-ice-cream-navy",
+    "youtube_video_id": "i797DDwp0gg",
+    "uploaded_at": "2027-01-01T21:45:46.926256+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2027-01-03T13:00:00+00:00"
   }
 ]

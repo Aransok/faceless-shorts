@@ -1,1 +1,35 @@
-{}
+{
+ "stickman-cheese-bank-v2": {
+  "at": "2027-01-01T21:45:48.545362+00:00",
+  "lines": [
+   [
+    0.152,
+    "This bank vault is not full of gold. It's full of cheese."
+   ],
+   [
+    0.326,
+    "Five hundred thousand wheels of real Parmesan, stacked to the ceiling."
+   ],
+   [
+    0.184,
+    "In Italy, if a cheese maker needs cash, he can hand this bank his cheese."
+   ],
+   [
+    0.096,
+    "The bank gives him a loan, and babysits the cheese while it gets old."
+   ],
+   [
+    0.102,
+    "Here's the genius part. Old Parmesan is worth more than young Parmesan."
+   ],
+   [
+    0.159,
+    "So if he can't pay, the bank just sells the cheese. They've done this since nineteen fifty-three."
+   ],
+   [
+    0.412,
+    "Your savings get dusty. Theirs get delicious."
+   ]
+  ]
+ }
+}

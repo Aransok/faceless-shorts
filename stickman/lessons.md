@@ -18,7 +18,12 @@ Written by `stickman/learn.py` from 333 real uploads. Do not edit by hand.
 - title has a number: **no** -> about 0.81x views (likely 0.66x to 1.00x, 211 videos)
 
 ## Lines where viewers left
-- no data yet, needs videos that are 3 days old
+- lost 41% during: "Your savings get dusty. Theirs get delicious." (stickman-cheese-bank-v2)
+- lost 33% during: "Five hundred thousand wheels of real Parmesan, stacked to the ceiling." (stickman-cheese-bank-v2)
+- lost 18% during: "In Italy, if a cheese maker needs cash, he can hand this bank his cheese." (stickman-cheese-bank-v2)
+- lost 16% during: "So if he can't pay, the bank just sells the cheese. They've done this since nineteen fifty-three." (stickman-cheese-bank-v2)
+- lost 10% during: "Here's the genius part. Old Parmesan is worth more than young Parmesan." (stickman-cheese-bank-v2)
+- lost 10% during: "The bank gives him a loan, and babysits the cheese while it gets old." (stickman-cheese-bank-v2)
 
 ## How to use this
 - 70% of videos follow the rules. 30% try one untested thing.
@@ -35,5 +40,5 @@ No winner yet. Needs 6 videos per style and 90% certainty.
 
 | Group | Videos | Stayed, not swiped | Seconds watched | Share watched | Views | Chance it is best |
 |---|---|---|---|---|---|---|
-| everyday | 0 | ?% | ? | ?% | ? | ? |
-| story | 4 | 42% | 17 | 68% | 557 | ? |
+| everyday | 1 | 47% | 21 | 84% | 316 | ? |
+| story | 7 | 40% | 16 | 59% | 220 | ? |

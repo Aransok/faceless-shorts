@@ -2,41 +2,81 @@
  "stickman-ocean-dive": {
   "style": null,
   "group": "story",
-  "hours": 82,
-  "views": 217,
+  "hours": 86,
+  "views": 220,
   "stayed": 45,
   "seconds": 30,
-  "percent": 81.4,
+  "percent": 80.9,
   "likes": 1
  },
  "stickman-emu-war": {
   "style": null,
   "group": "story",
-  "hours": 82,
-  "views": 760,
+  "hours": 86,
+  "views": 777,
   "stayed": 40,
   "seconds": 16,
-  "percent": 67.8,
+  "percent": 67.4,
   "likes": 5
  },
  "stickman-syrup-heist": {
   "style": null,
   "group": "story",
-  "hours": 82,
-  "views": 557,
+  "hours": 86,
+  "views": 579,
   "stayed": 42,
   "seconds": 16,
-  "percent": 60.2,
+  "percent": 59.3,
   "likes": 5
  },
  "stickman-cheese-bank-v2": {
   "style": null,
   "group": "story",
-  "hours": 69,
-  "views": 278,
-  "stayed": 40,
-  "seconds": 17,
-  "percent": 64.1,
+  "hours": 73,
+  "views": 387,
+  "stayed": 42,
+  "seconds": 16,
+  "percent": 62.5,
   "likes": 8
+ },
+ "stickman-coffee-police-v2": {
+  "style": null,
+  "group": "story",
+  "hours": 53,
+  "views": 112,
+  "stayed": 34,
+  "seconds": 12,
+  "percent": 47.2,
+  "likes": 1
+ },
+ "stickman-carrot-lie-v2": {
+  "style": null,
+  "group": "story",
+  "hours": 57,
+  "views": 94,
+  "stayed": 38,
+  "seconds": 15,
+  "percent": 57.9,
+  "likes": 3
+ },
+ "stickman-lake-plug-v2": {
+  "style": null,
+  "group": "story",
+  "hours": 49,
+  "views": 19,
+  "stayed": 11,
+  "seconds": 8,
+  "percent": 31.0,
+  "likes": 0
+ },
+ "stickman-pea-lady": {
+  "style": null,
+  "group": "everyday",
+  "hours": 55,
+  "views": 316,
+  "stayed": 47,
+  "seconds": 21,
+  "percent": 84.5,
+  "likes": 2
  }
 }
