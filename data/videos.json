@@ -3213,5 +3213,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2027-01-02T13:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-nutmeg-deal",
+    "youtube_video_id": "iTC9F-jAggw",
+    "uploaded_at": "2027-01-01T01:37:52.739466+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2027-01-02T17:00:00+00:00"
   }
 ]
