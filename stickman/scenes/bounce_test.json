@@ -1,0 +1,17 @@
+{
+ "name": "bounce_test",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "emu",
+ "lines": [
+  "There is a fruit that has to pass a bounce test.",
+  "If it bounces, it's good. If it splats, it's out.",
+  "It isn't a grape. It isn't a cherry. And sorting machines still use this test.",
+  "It's the cranberry. But how does a fruit bounce?",
+  "Cut it open. Inside are four tiny air pockets, working like springs.",
+  "Air makes cranberries float. So farmers flood the field and scoop them up.",
+  "The ones that go splat? Some of them become jelly."
+ ]
+}

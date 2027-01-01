@@ -1646,5 +1646,79 @@
         "So nothing about vanilla is plain."
       ]
     ]
+  },
+  {
+    "key": "stickman-bounce-test",
+    "file": "bounce_test.mp4",
+    "publish_at": "2027-01-06T17:00:00+00:00",
+    "title": "This Fruit Has to Pass a Bounce Test",
+    "description": "Good ones bounce, soft ones do not, and sorting machines still use that trick. The secret is four tiny air pockets, which also make the fruit float when growers flood the field. Sources: Ocean Spray via TeacherVision, Gardening Know How, Daily Meal, arXiv. #Shorts #fruit #food",
+    "tags": [
+      "fruit facts",
+      "bounce test",
+      "food facts",
+      "food science",
+      "how food is made",
+      "harvest",
+      "farming",
+      "everyday mysteries",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://www.teachervision.com/page/3407.html",
+      "https://www.gardeningknowhow.com/edible/fruits/cranberry/harvesting-cranberries.htm",
+      "https://www.thedailymeal.com/1273316/bouncing-test-ripeness-cranberries",
+      "https://www.jw.org/en/library/magazines/g20050622/Have-You-Tasted-the-Bouncing-Berry",
+      "https://arxiv.org/html/2601.11593"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "hidden fruit",
+      "setting": "fruit farm",
+      "ending": "punchline",
+      "style": "mystery",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        2.164,
+        "There is a fruit that has to pass a bounce test."
+      ],
+      [
+        2.324,
+        4.678,
+        "If it bounces, it's good. If it splats, it's out."
+      ],
+      [
+        4.838,
+        8.799,
+        "It isn't a grape. It isn't a cherry. And sorting machines still use this test."
+      ],
+      [
+        8.959,
+        11.015,
+        "It's the cranberry. But how does a fruit bounce?"
+      ],
+      [
+        11.175,
+        14.983,
+        "Cut it open. Inside are four tiny air pockets, working like springs."
+      ],
+      [
+        15.143,
+        18.817,
+        "Air makes cranberries float. So farmers flood the field and scoop them up."
+      ],
+      [
+        18.977,
+        21.243,
+        "The ones that go splat? Some of them become jelly."
+      ]
+    ]
   }
 ]
