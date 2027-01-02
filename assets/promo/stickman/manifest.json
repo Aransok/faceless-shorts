@@ -1720,5 +1720,67 @@
         "The ones that go splat? Some of them become jelly."
       ]
     ]
+  },
+  {
+    "key": "stickman-spaghetti-snap",
+    "file": "spaghetti_snap.mp4",
+    "publish_at": "2027-01-06T21:00:00+00:00",
+    "title": "Dry Spaghetti Almost Never Breaks in 2 Pieces",
+    "description": "Bend a dry spaghetti until it snaps and you usually get three or more pieces, because the first snap sends a wave down the stick that breaks it again. Scientists built a machine that twists it almost all the way around first, and then it breaks in two. Sources: MIT News, NPR, Inside Science (AIP). #Shorts #food #science",
+    "tags": [
+      "spaghetti",
+      "pasta",
+      "food facts",
+      "physics",
+      "why spaghetti breaks in three",
+      "science",
+      "kitchen science",
+      "MIT",
+      "stickman",
+      "animation"
+    ],
+    "sources": [
+      "https://news.mit.edu/2018/mit-mathematicians-solve-age-old-spaghetti-mystery-0813",
+      "https://www.npr.org/2018/08/16/639149643/researchers-figure-out-how-to-break-spaghetti-into-only-2-pieces",
+      "https://www.aip.org/inside-science/scientists-crack-spaghetti-snapping-mystery"
+    ],
+    "traits": {
+      "topic": "food",
+      "hook": "snap in progress",
+      "setting": "kitchen, pasta close up and lab",
+      "ending": "finally two pieces",
+      "style": "fast",
+      "group": "everyday"
+    },
+    "category_id": "27",
+    "template": "stickman",
+    "renderer": "stickman",
+    "lines": [
+      [
+        0.12,
+        1.578,
+        "Snap! Two hands, three pieces."
+      ],
+      [
+        1.738,
+        4.843,
+        "Bend dry spaghetti, and it almost never breaks in just two."
+      ],
+      [
+        5.003,
+        7.898,
+        "The first snap sends a wave down the stick, and it snaps again."
+      ],
+      [
+        8.058,
+        10.383,
+        "So scientists built a machine to twist it first."
+      ],
+      [
+        10.543,
+        12.176,
+        "Finally! One noodle, two pieces."
+      ]
+    ]
   }
 ]

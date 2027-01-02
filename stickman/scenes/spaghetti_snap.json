@@ -1,0 +1,15 @@
+{
+ "name": "spaghetti_snap",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "pitch": 1.0,
+ "gap": 0.16,
+ "music": "cheese",
+ "lines": [
+  "Snap! Two hands, three pieces.",
+  "Bend dry spaghetti, and it almost never breaks in just two.",
+  "The first snap sends a wave down the stick, and it snaps again.",
+  "So scientists built a machine to twist it first.",
+  "Finally! One noodle, two pieces."
+ ]
+}
