@@ -3240,5 +3240,14 @@
     "approach": null,
     "renderer": "stickman",
     "scheduled_publish_at": "2027-01-03T13:00:00+00:00"
+  },
+  {
+    "video_id": "stickman-sliced-bread-ban",
+    "youtube_video_id": "hWWOn1edIVk",
+    "uploaded_at": "2027-01-02T01:34:35.060865+00:00",
+    "template": "stickman",
+    "approach": null,
+    "renderer": "stickman",
+    "scheduled_publish_at": "2027-01-03T17:00:00+00:00"
   }
 ]
